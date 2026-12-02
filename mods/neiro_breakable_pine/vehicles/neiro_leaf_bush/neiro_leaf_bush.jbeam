@@ -1,0 +1,395 @@
+{
+  "neiro_leaf_bush": {
+    "information": {
+      "name": "Leafy Roadside Bush",
+      "authors": "Neiro"
+    },
+    "slotType": "main",
+    "refNodes": [
+      [
+        "ref:",
+        "back:",
+        "left:",
+        "up:"
+      ],
+      [
+        "s02",
+        "s01",
+        "s00",
+        "s12"
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      [
+        "s00",
+        0.17,
+        0,
+        0.02,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": true,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s01",
+        1.0409497792752502e-17,
+        0.17,
+        0.02,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": true,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s02",
+        -0.17,
+        2.0818995585505005e-17,
+        0.02,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": true,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s03",
+        -3.1228493378257505e-17,
+        -0.17,
+        0.02,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": true,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s10",
+        0.54,
+        0,
+        0.52,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s11",
+        3.306546357697854e-17,
+        0.54,
+        0.52,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s12",
+        -0.54,
+        6.613092715395707e-17,
+        0.52,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s13",
+        -9.919639073093561e-17,
+        -0.54,
+        0.52,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s20",
+        0.85,
+        0,
+        0.98,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s21",
+        5.204748896376251e-17,
+        0.85,
+        0.98,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s22",
+        -0.85,
+        1.0409497792752501e-16,
+        0.98,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ],
+      [
+        "s23",
+        -1.5614246689128752e-16,
+        -0.85,
+        0.98,
+        {
+          "group": "shrub",
+          "nodeWeight": 1.6,
+          "fixed": false,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.35
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 6500,
+        "beamDamp": 38,
+        "beamDeform": 2200,
+        "beamStrength": "FLT_MAX"
+      },
+      [
+        "s00",
+        "s10"
+      ],
+      [
+        "s01",
+        "s10"
+      ],
+      [
+        "s03",
+        "s10"
+      ],
+      [
+        "s10",
+        "s11"
+      ],
+      [
+        "s01",
+        "s11"
+      ],
+      [
+        "s02",
+        "s11"
+      ],
+      [
+        "s00",
+        "s11"
+      ],
+      [
+        "s11",
+        "s12"
+      ],
+      [
+        "s02",
+        "s12"
+      ],
+      [
+        "s03",
+        "s12"
+      ],
+      [
+        "s01",
+        "s12"
+      ],
+      [
+        "s12",
+        "s13"
+      ],
+      [
+        "s03",
+        "s13"
+      ],
+      [
+        "s00",
+        "s13"
+      ],
+      [
+        "s02",
+        "s13"
+      ],
+      [
+        "s13",
+        "s10"
+      ],
+      [
+        "s10",
+        "s20"
+      ],
+      [
+        "s11",
+        "s20"
+      ],
+      [
+        "s13",
+        "s20"
+      ],
+      [
+        "s20",
+        "s21"
+      ],
+      [
+        "s11",
+        "s21"
+      ],
+      [
+        "s12",
+        "s21"
+      ],
+      [
+        "s10",
+        "s21"
+      ],
+      [
+        "s21",
+        "s22"
+      ],
+      [
+        "s12",
+        "s22"
+      ],
+      [
+        "s13",
+        "s22"
+      ],
+      [
+        "s11",
+        "s22"
+      ],
+      [
+        "s22",
+        "s23"
+      ],
+      [
+        "s13",
+        "s23"
+      ],
+      [
+        "s10",
+        "s23"
+      ],
+      [
+        "s12",
+        "s23"
+      ],
+      [
+        "s23",
+        "s20"
+      ],
+      [
+        "s20",
+        "s22"
+      ],
+      [
+        "s21",
+        "s23"
+      ]
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      [
+        "s00",
+        "s01",
+        "s10"
+      ],
+      [
+        "s01",
+        "s02",
+        "s11"
+      ],
+      [
+        "s02",
+        "s03",
+        "s12"
+      ],
+      [
+        "s03",
+        "s00",
+        "s13"
+      ],
+      [
+        "s10",
+        "s11",
+        "s20"
+      ],
+      [
+        "s11",
+        "s12",
+        "s21"
+      ],
+      [
+        "s12",
+        "s13",
+        "s22"
+      ],
+      [
+        "s13",
+        "s10",
+        "s23"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "neiro_leaf_bush_bush",
+        [
+          "shrub"
+        ]
+      ]
+    ]
+  }
+}
