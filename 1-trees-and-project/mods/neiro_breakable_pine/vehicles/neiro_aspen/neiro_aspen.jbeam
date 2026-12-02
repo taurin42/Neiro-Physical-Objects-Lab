@@ -1,0 +1,3088 @@
+{
+  "neiro_aspen": {
+    "information": {
+      "name": "Roadside Aspen",
+      "authors": "Neiro"
+    },
+    "slotType": "main",
+    "refNodes": [
+      [
+        "ref:",
+        "back:",
+        "left:",
+        "up:"
+      ],
+      [
+        "r2_2",
+        "r2_1",
+        "r2_3",
+        "r3_2"
+      ]
+    ],
+    "cameraExternal": {
+      "distance": 12,
+      "distanceMin": 2,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 3
+      }
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "neiro_aspen_pine_stump",
+        [
+          "stump"
+        ]
+      ],
+      [
+        "neiro_aspen_pine_lower",
+        [
+          "lower"
+        ]
+      ],
+      [
+        "neiro_aspen_pine_middle",
+        [
+          "middle"
+        ]
+      ],
+      [
+        "neiro_aspen_pine_crown",
+        [
+          "timber"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      [
+        "r0_0",
+        0.10748023074035525,
+        0.10748023074035523,
+        0,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r0_1",
+        -0.10748023074035523,
+        0.10748023074035525,
+        0,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r0_2",
+        -0.10748023074035525,
+        -0.10748023074035523,
+        0,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r0_3",
+        0.1074802307403552,
+        -0.10748023074035525,
+        0,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r1_0",
+        0.0876812408671319,
+        0.08768124086713189,
+        0.1768,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r1_1",
+        -0.08768124086713189,
+        0.0876812408671319,
+        0.1768,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r1_2",
+        -0.08768124086713192,
+        -0.08768124086713189,
+        0.1768,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r1_3",
+        0.08768124086713187,
+        -0.08768124086713192,
+        0.1768,
+        {
+          "group": "stump",
+          "fixed": true,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r2_0",
+        0.08202438661763951,
+        0.0820243866176395,
+        0.33280000000000004,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 9.984000000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r2_1",
+        -0.0820243866176395,
+        0.08202438661763951,
+        0.33280000000000004,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 9.984000000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r2_2",
+        -0.08202438661763953,
+        -0.0820243866176395,
+        0.33280000000000004,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 9.984000000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r2_3",
+        0.0820243866176395,
+        -0.08202438661763953,
+        0.33280000000000004,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 9.984000000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r3_0",
+        0.07919595949289333,
+        0.07919595949289332,
+        0.7904,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 12.646400000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r3_1",
+        -0.07919595949289332,
+        0.07919595949289333,
+        0.7904,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 12.646400000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r3_2",
+        -0.07919595949289336,
+        -0.07919595949289332,
+        0.7904,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 12.646400000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r3_3",
+        0.07919595949289332,
+        -0.07919595949289336,
+        0.7904,
+        {
+          "group": "lower",
+          "fixed": false,
+          "nodeWeight": 12.646400000000002,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r4_0",
+        0.07523616151824868,
+        0.07523616151824866,
+        1.4040000000000001,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 11.980800000000004,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r4_1",
+        -0.07523616151824866,
+        0.07523616151824868,
+        1.4040000000000001,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 11.980800000000004,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r4_2",
+        -0.07523616151824869,
+        -0.07523616151824866,
+        1.4040000000000001,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 11.980800000000004,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r4_3",
+        0.07523616151824865,
+        -0.07523616151824869,
+        1.4040000000000001,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 11.980800000000004,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r5_0",
+        0.07014499269370553,
+        0.07014499269370551,
+        2.1319999999999997,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 10.649600000000003,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r5_1",
+        -0.07014499269370551,
+        0.07014499269370553,
+        2.1319999999999997,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 10.649600000000003,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r5_2",
+        -0.07014499269370554,
+        -0.07014499269370551,
+        2.1319999999999997,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 10.649600000000003,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r5_3",
+        0.0701449926937055,
+        -0.07014499269370554,
+        2.1319999999999997,
+        {
+          "group": "middle",
+          "fixed": false,
+          "nodeWeight": 10.649600000000003,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r6_0",
+        0.0639224530192639,
+        0.0639224530192639,
+        2.9640000000000004,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 9.3184,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r6_1",
+        -0.0639224530192639,
+        0.0639224530192639,
+        2.9640000000000004,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 9.3184,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r6_2",
+        -0.06392245301926391,
+        -0.0639224530192639,
+        2.9640000000000004,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 9.3184,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r6_3",
+        0.06392245301926389,
+        -0.06392245301926391,
+        2.9640000000000004,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 9.3184,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r7_0",
+        0.05769991334482227,
+        0.05769991334482227,
+        3.8480000000000003,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 7.987200000000001,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r7_1",
+        -0.05769991334482227,
+        0.05769991334482227,
+        3.8480000000000003,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 7.987200000000001,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r7_2",
+        -0.05769991334482229,
+        -0.05769991334482227,
+        3.8480000000000003,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 7.987200000000001,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r7_3",
+        0.057699913344822266,
+        -0.05769991334482229,
+        3.8480000000000003,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 7.987200000000001,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r8_0",
+        0.05091168824543142,
+        0.05091168824543142,
+        4.784,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 6.6560000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r8_1",
+        -0.05091168824543142,
+        0.05091168824543142,
+        4.784,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 6.6560000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r8_2",
+        -0.050911688245431436,
+        -0.05091168824543142,
+        4.784,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 6.6560000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r8_3",
+        0.05091168824543141,
+        -0.050911688245431436,
+        4.784,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 6.6560000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r9_0",
+        0.04355777772109133,
+        0.043557777721091324,
+        5.720000000000001,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 5.3248000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r9_1",
+        -0.043557777721091324,
+        0.04355777772109133,
+        5.720000000000001,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 5.3248000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r9_2",
+        -0.04355777772109134,
+        -0.043557777721091324,
+        5.720000000000001,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 5.3248000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r9_3",
+        0.04355777772109132,
+        -0.04355777772109134,
+        5.720000000000001,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 5.3248000000000015,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r10_0",
+        0.03337544007200504,
+        0.03337544007200504,
+        6.604,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r10_1",
+        -0.03337544007200504,
+        0.03337544007200504,
+        6.604,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r10_2",
+        -0.03337544007200505,
+        -0.03337544007200504,
+        6.604,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r10_3",
+        0.03337544007200504,
+        -0.03337544007200505,
+        6.604,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 3.9936000000000007,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r11_0",
+        0.019233304448274098,
+        0.01923330444827409,
+        7.3839999999999995,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 2.6624000000000008,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r11_1",
+        -0.01923330444827409,
+        0.019233304448274098,
+        7.3839999999999995,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 2.6624000000000008,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r11_2",
+        -0.0192333044482741,
+        -0.01923330444827409,
+        7.3839999999999995,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 2.6624000000000008,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "r11_3",
+        0.01923330444827409,
+        -0.0192333044482741,
+        7.3839999999999995,
+        {
+          "group": "timber",
+          "fixed": false,
+          "nodeWeight": 2.6624000000000008,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.85
+        }
+      ],
+      [
+        "b6_0",
+        -1.2952527096485056,
+        -1.561749009531686,
+        3.0784000000000002,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b6_1",
+        1.561749009531686,
+        -1.2952527096485056,
+        3.0784000000000002,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b6_2",
+        1.2952527096485058,
+        1.561749009531686,
+        3.0784000000000002,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b6_3",
+        -1.5617490095316868,
+        1.2952527096485045,
+        3.0784000000000002,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b8_0",
+        0.8328923054689963,
+        -1.1010661957804988,
+        4.8984000000000005,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b8_1",
+        1.1010661957804988,
+        0.8328923054689961,
+        4.8984000000000005,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b8_2",
+        -0.8328923054689951,
+        1.1010661957804995,
+        4.8984000000000005,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b8_3",
+        -1.1010661957804984,
+        -0.8328923054689972,
+        4.8984000000000005,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b10_0",
+        0.6695342007166067,
+        0.2964412331234887,
+        6.7184,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b10_1",
+        -0.29644123312348925,
+        0.6695342007166065,
+        6.7184,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b10_2",
+        -0.669534200716607,
+        -0.296441233123488,
+        6.7184,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ],
+      [
+        "b10_3",
+        0.2964412331234892,
+        -0.6695342007166065,
+        6.7184,
+        {
+          "group": "timber",
+          "nodeWeight": 1.4,
+          "nodeMaterial": "|NM_WOOD",
+          "frictionCoef": 0.65
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 3600000,
+        "beamDamp": 270,
+        "beamDeform": 125000,
+        "beamStrength": "FLT_MAX"
+      },
+      [
+        "r2_0",
+        "r2_1"
+      ],
+      [
+        "r2_0",
+        "r2_2"
+      ],
+      [
+        "r0_0",
+        "r2_0",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 8000,
+          "beamDamp": 25,
+          "springExpansion": 285000,
+          "dampExpansion": 160,
+          "transitionZone": 0.025,
+          "beamDeform": "FLT_MAX",
+          "beamStrength": 34000,
+          "disableMeshBreaking": true,
+          "beamLongBound": 0.21
+        }
+      ],
+      [
+        "r1_0",
+        "r2_0",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 31360.000000000007,
+          "beamStrength": 48640.00000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_0",
+        "r2_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_0",
+        "r2_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r2_1",
+        "r2_2"
+      ],
+      [
+        "r2_1",
+        "r2_3"
+      ],
+      [
+        "r0_1",
+        "r2_1",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 8000,
+          "beamDamp": 25,
+          "springExpansion": 285000,
+          "dampExpansion": 160,
+          "transitionZone": 0.025,
+          "beamDeform": "FLT_MAX",
+          "beamStrength": 34000,
+          "disableMeshBreaking": true,
+          "beamLongBound": 0.27
+        }
+      ],
+      [
+        "r1_1",
+        "r2_1",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 31360.000000000007,
+          "beamStrength": 48640.00000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_1",
+        "r2_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_1",
+        "r2_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r2_2",
+        "r2_3"
+      ],
+      [
+        "r0_2",
+        "r2_2",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 8000,
+          "beamDamp": 25,
+          "springExpansion": 285000,
+          "dampExpansion": 160,
+          "transitionZone": 0.025,
+          "beamDeform": "FLT_MAX",
+          "beamStrength": 34000,
+          "disableMeshBreaking": true,
+          "beamLongBound": 0.19
+        }
+      ],
+      [
+        "r1_2",
+        "r2_2",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 31360.000000000007,
+          "beamStrength": 48640.00000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_2",
+        "r2_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_2",
+        "r2_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r2_3",
+        "r2_0"
+      ],
+      [
+        "r0_3",
+        "r2_3",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 8000,
+          "beamDamp": 25,
+          "springExpansion": 285000,
+          "dampExpansion": 160,
+          "transitionZone": 0.025,
+          "beamDeform": "FLT_MAX",
+          "beamStrength": 34000,
+          "disableMeshBreaking": true,
+          "beamLongBound": 0.24
+        }
+      ],
+      [
+        "r1_3",
+        "r2_3",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 31360.000000000007,
+          "beamStrength": 48640.00000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_3",
+        "r2_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r1_3",
+        "r2_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 16640.000000000004,
+          "beamStrength": 24960.000000000004,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_0",
+        "r3_1"
+      ],
+      [
+        "r3_0",
+        "r3_2"
+      ],
+      [
+        "r2_0",
+        "r3_0"
+      ],
+      [
+        "r2_0",
+        "r3_1"
+      ],
+      [
+        "r2_0",
+        "r3_3"
+      ],
+      [
+        "r3_1",
+        "r3_2"
+      ],
+      [
+        "r3_1",
+        "r3_3"
+      ],
+      [
+        "r2_1",
+        "r3_1"
+      ],
+      [
+        "r2_1",
+        "r3_2"
+      ],
+      [
+        "r2_1",
+        "r3_0"
+      ],
+      [
+        "r3_2",
+        "r3_3"
+      ],
+      [
+        "r2_2",
+        "r3_2"
+      ],
+      [
+        "r2_2",
+        "r3_3"
+      ],
+      [
+        "r2_2",
+        "r3_1"
+      ],
+      [
+        "r3_3",
+        "r3_0"
+      ],
+      [
+        "r2_3",
+        "r3_3"
+      ],
+      [
+        "r2_3",
+        "r3_0"
+      ],
+      [
+        "r2_3",
+        "r3_2"
+      ],
+      [
+        "r4_0",
+        "r4_1"
+      ],
+      [
+        "r4_0",
+        "r4_2"
+      ],
+      [
+        "r3_0",
+        "r4_0",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 23833.600000000006,
+          "beamStrength": 36966.40000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_0",
+        "r4_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_0",
+        "r4_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r4_1",
+        "r4_2"
+      ],
+      [
+        "r4_1",
+        "r4_3"
+      ],
+      [
+        "r3_1",
+        "r4_1",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 23833.600000000006,
+          "beamStrength": 36966.40000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_1",
+        "r4_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_1",
+        "r4_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r4_2",
+        "r4_3"
+      ],
+      [
+        "r3_2",
+        "r4_2",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 23833.600000000006,
+          "beamStrength": 36966.40000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_2",
+        "r4_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_2",
+        "r4_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r4_3",
+        "r4_0"
+      ],
+      [
+        "r3_3",
+        "r4_3",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 23833.600000000006,
+          "beamStrength": 36966.40000000001,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_3",
+        "r4_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r3_3",
+        "r4_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 12646.400000000003,
+          "beamStrength": 18969.600000000006,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_0",
+        "r5_1"
+      ],
+      [
+        "r5_0",
+        "r5_2"
+      ],
+      [
+        "r4_0",
+        "r5_0"
+      ],
+      [
+        "r4_0",
+        "r5_1"
+      ],
+      [
+        "r4_0",
+        "r5_3"
+      ],
+      [
+        "r5_1",
+        "r5_2"
+      ],
+      [
+        "r5_1",
+        "r5_3"
+      ],
+      [
+        "r4_1",
+        "r5_1"
+      ],
+      [
+        "r4_1",
+        "r5_2"
+      ],
+      [
+        "r4_1",
+        "r5_0"
+      ],
+      [
+        "r5_2",
+        "r5_3"
+      ],
+      [
+        "r4_2",
+        "r5_2"
+      ],
+      [
+        "r4_2",
+        "r5_3"
+      ],
+      [
+        "r4_2",
+        "r5_1"
+      ],
+      [
+        "r5_3",
+        "r5_0"
+      ],
+      [
+        "r4_3",
+        "r5_3"
+      ],
+      [
+        "r4_3",
+        "r5_0"
+      ],
+      [
+        "r4_3",
+        "r5_2"
+      ],
+      [
+        "r6_0",
+        "r6_1"
+      ],
+      [
+        "r6_0",
+        "r6_2"
+      ],
+      [
+        "r5_0",
+        "r6_0",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 18816.000000000004,
+          "beamStrength": 29184.000000000004,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_0",
+        "r6_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_0",
+        "r6_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r6_1",
+        "r6_2"
+      ],
+      [
+        "r6_1",
+        "r6_3"
+      ],
+      [
+        "r5_1",
+        "r6_1",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 18816.000000000004,
+          "beamStrength": 29184.000000000004,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_1",
+        "r6_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_1",
+        "r6_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r6_2",
+        "r6_3"
+      ],
+      [
+        "r5_2",
+        "r6_2",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 18816.000000000004,
+          "beamStrength": 29184.000000000004,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_2",
+        "r6_3",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_2",
+        "r6_1",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r6_3",
+        "r6_0"
+      ],
+      [
+        "r5_3",
+        "r6_3",
+        {
+          "beamType": "|ANISOTROPIC",
+          "beamSpring": 3300000,
+          "beamDamp": 320,
+          "springExpansion": 4400000,
+          "dampExpansion": 340,
+          "beamDeform": 18816.000000000004,
+          "beamStrength": 29184.000000000004,
+          "deformLimitExpansion": 0.008,
+          "beamLongBound": 0.16,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_3",
+        "r6_0",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r5_3",
+        "r6_2",
+        {
+          "beamSpring": 2400000,
+          "beamDamp": 230,
+          "beamDeform": 9984.000000000002,
+          "beamStrength": 14976.000000000002,
+          "disableMeshBreaking": true
+        }
+      ],
+      [
+        "r7_0",
+        "r7_1"
+      ],
+      [
+        "r7_0",
+        "r7_2"
+      ],
+      [
+        "r6_0",
+        "r7_0"
+      ],
+      [
+        "r6_0",
+        "r7_1"
+      ],
+      [
+        "r6_0",
+        "r7_3"
+      ],
+      [
+        "r7_1",
+        "r7_2"
+      ],
+      [
+        "r7_1",
+        "r7_3"
+      ],
+      [
+        "r6_1",
+        "r7_1"
+      ],
+      [
+        "r6_1",
+        "r7_2"
+      ],
+      [
+        "r6_1",
+        "r7_0"
+      ],
+      [
+        "r7_2",
+        "r7_3"
+      ],
+      [
+        "r6_2",
+        "r7_2"
+      ],
+      [
+        "r6_2",
+        "r7_3"
+      ],
+      [
+        "r6_2",
+        "r7_1"
+      ],
+      [
+        "r7_3",
+        "r7_0"
+      ],
+      [
+        "r6_3",
+        "r7_3"
+      ],
+      [
+        "r6_3",
+        "r7_0"
+      ],
+      [
+        "r6_3",
+        "r7_2"
+      ],
+      [
+        "r8_0",
+        "r8_1"
+      ],
+      [
+        "r8_0",
+        "r8_2"
+      ],
+      [
+        "r7_0",
+        "r8_0"
+      ],
+      [
+        "r7_0",
+        "r8_1"
+      ],
+      [
+        "r7_0",
+        "r8_3"
+      ],
+      [
+        "r6_0",
+        "r8_2"
+      ],
+      [
+        "r8_1",
+        "r8_2"
+      ],
+      [
+        "r8_1",
+        "r8_3"
+      ],
+      [
+        "r7_1",
+        "r8_1"
+      ],
+      [
+        "r7_1",
+        "r8_2"
+      ],
+      [
+        "r7_1",
+        "r8_0"
+      ],
+      [
+        "r6_1",
+        "r8_3"
+      ],
+      [
+        "r8_2",
+        "r8_3"
+      ],
+      [
+        "r7_2",
+        "r8_2"
+      ],
+      [
+        "r7_2",
+        "r8_3"
+      ],
+      [
+        "r7_2",
+        "r8_1"
+      ],
+      [
+        "r6_2",
+        "r8_0"
+      ],
+      [
+        "r8_3",
+        "r8_0"
+      ],
+      [
+        "r7_3",
+        "r8_3"
+      ],
+      [
+        "r7_3",
+        "r8_0"
+      ],
+      [
+        "r7_3",
+        "r8_2"
+      ],
+      [
+        "r6_3",
+        "r8_1"
+      ],
+      [
+        "r9_0",
+        "r9_1"
+      ],
+      [
+        "r9_0",
+        "r9_2"
+      ],
+      [
+        "r8_0",
+        "r9_0"
+      ],
+      [
+        "r8_0",
+        "r9_1"
+      ],
+      [
+        "r8_0",
+        "r9_3"
+      ],
+      [
+        "r7_0",
+        "r9_2"
+      ],
+      [
+        "r9_1",
+        "r9_2"
+      ],
+      [
+        "r9_1",
+        "r9_3"
+      ],
+      [
+        "r8_1",
+        "r9_1"
+      ],
+      [
+        "r8_1",
+        "r9_2"
+      ],
+      [
+        "r8_1",
+        "r9_0"
+      ],
+      [
+        "r7_1",
+        "r9_3"
+      ],
+      [
+        "r9_2",
+        "r9_3"
+      ],
+      [
+        "r8_2",
+        "r9_2"
+      ],
+      [
+        "r8_2",
+        "r9_3"
+      ],
+      [
+        "r8_2",
+        "r9_1"
+      ],
+      [
+        "r7_2",
+        "r9_0"
+      ],
+      [
+        "r9_3",
+        "r9_0"
+      ],
+      [
+        "r8_3",
+        "r9_3"
+      ],
+      [
+        "r8_3",
+        "r9_0"
+      ],
+      [
+        "r8_3",
+        "r9_2"
+      ],
+      [
+        "r7_3",
+        "r9_1"
+      ],
+      [
+        "r10_0",
+        "r10_1"
+      ],
+      [
+        "r10_0",
+        "r10_2"
+      ],
+      [
+        "r9_0",
+        "r10_0"
+      ],
+      [
+        "r9_0",
+        "r10_1"
+      ],
+      [
+        "r9_0",
+        "r10_3"
+      ],
+      [
+        "r8_0",
+        "r10_2"
+      ],
+      [
+        "r10_1",
+        "r10_2"
+      ],
+      [
+        "r10_1",
+        "r10_3"
+      ],
+      [
+        "r9_1",
+        "r10_1"
+      ],
+      [
+        "r9_1",
+        "r10_2"
+      ],
+      [
+        "r9_1",
+        "r10_0"
+      ],
+      [
+        "r8_1",
+        "r10_3"
+      ],
+      [
+        "r10_2",
+        "r10_3"
+      ],
+      [
+        "r9_2",
+        "r10_2"
+      ],
+      [
+        "r9_2",
+        "r10_3"
+      ],
+      [
+        "r9_2",
+        "r10_1"
+      ],
+      [
+        "r8_2",
+        "r10_0"
+      ],
+      [
+        "r10_3",
+        "r10_0"
+      ],
+      [
+        "r9_3",
+        "r10_3"
+      ],
+      [
+        "r9_3",
+        "r10_0"
+      ],
+      [
+        "r9_3",
+        "r10_2"
+      ],
+      [
+        "r8_3",
+        "r10_1"
+      ],
+      [
+        "r11_0",
+        "r11_1"
+      ],
+      [
+        "r11_0",
+        "r11_2"
+      ],
+      [
+        "r10_0",
+        "r11_0"
+      ],
+      [
+        "r10_0",
+        "r11_1"
+      ],
+      [
+        "r10_0",
+        "r11_3"
+      ],
+      [
+        "r9_0",
+        "r11_2"
+      ],
+      [
+        "r11_1",
+        "r11_2"
+      ],
+      [
+        "r11_1",
+        "r11_3"
+      ],
+      [
+        "r10_1",
+        "r11_1"
+      ],
+      [
+        "r10_1",
+        "r11_2"
+      ],
+      [
+        "r10_1",
+        "r11_0"
+      ],
+      [
+        "r9_1",
+        "r11_3"
+      ],
+      [
+        "r11_2",
+        "r11_3"
+      ],
+      [
+        "r10_2",
+        "r11_2"
+      ],
+      [
+        "r10_2",
+        "r11_3"
+      ],
+      [
+        "r10_2",
+        "r11_1"
+      ],
+      [
+        "r9_2",
+        "r11_0"
+      ],
+      [
+        "r11_3",
+        "r11_0"
+      ],
+      [
+        "r10_3",
+        "r11_3"
+      ],
+      [
+        "r10_3",
+        "r11_0"
+      ],
+      [
+        "r10_3",
+        "r11_2"
+      ],
+      [
+        "r9_3",
+        "r11_1"
+      ],
+      [
+        "b6_0",
+        "r6_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_0",
+        "r6_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_0",
+        "r6_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_0",
+        "r6_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_0",
+        "r7_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_1",
+        "r6_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_1",
+        "r6_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_1",
+        "r6_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_1",
+        "r6_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_1",
+        "r7_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_2",
+        "r6_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_2",
+        "r6_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_2",
+        "r6_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_2",
+        "r6_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_2",
+        "r7_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_3",
+        "r6_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_3",
+        "r6_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_3",
+        "r6_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_3",
+        "r6_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b6_3",
+        "r7_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_0",
+        "r8_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_0",
+        "r8_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_0",
+        "r8_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_0",
+        "r8_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_0",
+        "r7_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_1",
+        "r8_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_1",
+        "r8_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_1",
+        "r8_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_1",
+        "r8_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_1",
+        "r7_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_2",
+        "r8_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_2",
+        "r8_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_2",
+        "r8_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_2",
+        "r8_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_2",
+        "r7_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_3",
+        "r8_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_3",
+        "r8_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_3",
+        "r8_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_3",
+        "r8_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b8_3",
+        "r7_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_0",
+        "r10_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_0",
+        "r10_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_0",
+        "r10_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_0",
+        "r10_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_0",
+        "r9_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_1",
+        "r10_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_1",
+        "r10_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_1",
+        "r10_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_1",
+        "r10_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_1",
+        "r9_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_2",
+        "r10_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_2",
+        "r10_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_2",
+        "r10_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_2",
+        "r10_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_2",
+        "r9_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_3",
+        "r10_0",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_3",
+        "r10_1",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_3",
+        "r10_2",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_3",
+        "r10_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ],
+      [
+        "b10_3",
+        "r9_3",
+        {
+          "beamSpring": 48000,
+          "beamDamp": 75,
+          "beamStrength": "FLT_MAX",
+          "beamDeform": 5500
+        }
+      ]
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      [
+        "r0_0",
+        "r0_1",
+        "r1_1"
+      ],
+      [
+        "r0_0",
+        "r1_1",
+        "r1_0"
+      ],
+      [
+        "r0_1",
+        "r0_2",
+        "r1_2"
+      ],
+      [
+        "r0_1",
+        "r1_2",
+        "r1_1"
+      ],
+      [
+        "r0_2",
+        "r0_3",
+        "r1_3"
+      ],
+      [
+        "r0_2",
+        "r1_3",
+        "r1_2"
+      ],
+      [
+        "r0_3",
+        "r0_0",
+        "r1_0"
+      ],
+      [
+        "r0_3",
+        "r1_0",
+        "r1_3"
+      ],
+      [
+        "r2_0",
+        "r2_1",
+        "r3_1"
+      ],
+      [
+        "r2_0",
+        "r3_1",
+        "r3_0"
+      ],
+      [
+        "r2_1",
+        "r2_2",
+        "r3_2"
+      ],
+      [
+        "r2_1",
+        "r3_2",
+        "r3_1"
+      ],
+      [
+        "r2_2",
+        "r2_3",
+        "r3_3"
+      ],
+      [
+        "r2_2",
+        "r3_3",
+        "r3_2"
+      ],
+      [
+        "r2_3",
+        "r2_0",
+        "r3_0"
+      ],
+      [
+        "r2_3",
+        "r3_0",
+        "r3_3"
+      ],
+      [
+        "r3_0",
+        "r3_1",
+        "r4_1"
+      ],
+      [
+        "r3_0",
+        "r4_1",
+        "r4_0"
+      ],
+      [
+        "r3_1",
+        "r3_2",
+        "r4_2"
+      ],
+      [
+        "r3_1",
+        "r4_2",
+        "r4_1"
+      ],
+      [
+        "r3_2",
+        "r3_3",
+        "r4_3"
+      ],
+      [
+        "r3_2",
+        "r4_3",
+        "r4_2"
+      ],
+      [
+        "r3_3",
+        "r3_0",
+        "r4_0"
+      ],
+      [
+        "r3_3",
+        "r4_0",
+        "r4_3"
+      ],
+      [
+        "r4_0",
+        "r4_1",
+        "r5_1"
+      ],
+      [
+        "r4_0",
+        "r5_1",
+        "r5_0"
+      ],
+      [
+        "r4_1",
+        "r4_2",
+        "r5_2"
+      ],
+      [
+        "r4_1",
+        "r5_2",
+        "r5_1"
+      ],
+      [
+        "r4_2",
+        "r4_3",
+        "r5_3"
+      ],
+      [
+        "r4_2",
+        "r5_3",
+        "r5_2"
+      ],
+      [
+        "r4_3",
+        "r4_0",
+        "r5_0"
+      ],
+      [
+        "r4_3",
+        "r5_0",
+        "r5_3"
+      ],
+      [
+        "r5_0",
+        "r5_1",
+        "r6_1"
+      ],
+      [
+        "r5_0",
+        "r6_1",
+        "r6_0"
+      ],
+      [
+        "r5_1",
+        "r5_2",
+        "r6_2"
+      ],
+      [
+        "r5_1",
+        "r6_2",
+        "r6_1"
+      ],
+      [
+        "r5_2",
+        "r5_3",
+        "r6_3"
+      ],
+      [
+        "r5_2",
+        "r6_3",
+        "r6_2"
+      ],
+      [
+        "r5_3",
+        "r5_0",
+        "r6_0"
+      ],
+      [
+        "r5_3",
+        "r6_0",
+        "r6_3"
+      ],
+      [
+        "r6_0",
+        "r6_1",
+        "r7_1"
+      ],
+      [
+        "r6_0",
+        "r7_1",
+        "r7_0"
+      ],
+      [
+        "r6_1",
+        "r6_2",
+        "r7_2"
+      ],
+      [
+        "r6_1",
+        "r7_2",
+        "r7_1"
+      ],
+      [
+        "r6_2",
+        "r6_3",
+        "r7_3"
+      ],
+      [
+        "r6_2",
+        "r7_3",
+        "r7_2"
+      ],
+      [
+        "r6_3",
+        "r6_0",
+        "r7_0"
+      ],
+      [
+        "r6_3",
+        "r7_0",
+        "r7_3"
+      ],
+      [
+        "r7_0",
+        "r7_1",
+        "r8_1"
+      ],
+      [
+        "r7_0",
+        "r8_1",
+        "r8_0"
+      ],
+      [
+        "r7_1",
+        "r7_2",
+        "r8_2"
+      ],
+      [
+        "r7_1",
+        "r8_2",
+        "r8_1"
+      ],
+      [
+        "r7_2",
+        "r7_3",
+        "r8_3"
+      ],
+      [
+        "r7_2",
+        "r8_3",
+        "r8_2"
+      ],
+      [
+        "r7_3",
+        "r7_0",
+        "r8_0"
+      ],
+      [
+        "r7_3",
+        "r8_0",
+        "r8_3"
+      ],
+      [
+        "r8_0",
+        "r8_1",
+        "r9_1"
+      ],
+      [
+        "r8_0",
+        "r9_1",
+        "r9_0"
+      ],
+      [
+        "r8_1",
+        "r8_2",
+        "r9_2"
+      ],
+      [
+        "r8_1",
+        "r9_2",
+        "r9_1"
+      ],
+      [
+        "r8_2",
+        "r8_3",
+        "r9_3"
+      ],
+      [
+        "r8_2",
+        "r9_3",
+        "r9_2"
+      ],
+      [
+        "r8_3",
+        "r8_0",
+        "r9_0"
+      ],
+      [
+        "r8_3",
+        "r9_0",
+        "r9_3"
+      ],
+      [
+        "r9_0",
+        "r9_1",
+        "r10_1"
+      ],
+      [
+        "r9_0",
+        "r10_1",
+        "r10_0"
+      ],
+      [
+        "r9_1",
+        "r9_2",
+        "r10_2"
+      ],
+      [
+        "r9_1",
+        "r10_2",
+        "r10_1"
+      ],
+      [
+        "r9_2",
+        "r9_3",
+        "r10_3"
+      ],
+      [
+        "r9_2",
+        "r10_3",
+        "r10_2"
+      ],
+      [
+        "r9_3",
+        "r9_0",
+        "r10_0"
+      ],
+      [
+        "r9_3",
+        "r10_0",
+        "r10_3"
+      ],
+      [
+        "r10_0",
+        "r10_1",
+        "r11_1"
+      ],
+      [
+        "r10_0",
+        "r11_1",
+        "r11_0"
+      ],
+      [
+        "r10_1",
+        "r10_2",
+        "r11_2"
+      ],
+      [
+        "r10_1",
+        "r11_2",
+        "r11_1"
+      ],
+      [
+        "r10_2",
+        "r10_3",
+        "r11_3"
+      ],
+      [
+        "r10_2",
+        "r11_3",
+        "r11_2"
+      ],
+      [
+        "r10_3",
+        "r10_0",
+        "r11_0"
+      ],
+      [
+        "r10_3",
+        "r11_0",
+        "r11_3"
+      ],
+      [
+        "r1_0",
+        "r1_1",
+        "r1_2"
+      ],
+      [
+        "r1_0",
+        "r1_2",
+        "r1_3"
+      ],
+      [
+        "r2_0",
+        "r2_3",
+        "r2_2"
+      ],
+      [
+        "r2_0",
+        "r2_2",
+        "r2_1"
+      ],
+      [
+        "r3_0",
+        "r3_1",
+        "r3_2"
+      ],
+      [
+        "r3_0",
+        "r3_2",
+        "r3_3"
+      ],
+      [
+        "r4_0",
+        "r4_3",
+        "r4_2"
+      ],
+      [
+        "r4_0",
+        "r4_2",
+        "r4_1"
+      ],
+      [
+        "r5_0",
+        "r5_1",
+        "r5_2"
+      ],
+      [
+        "r5_0",
+        "r5_2",
+        "r5_3"
+      ],
+      [
+        "r6_0",
+        "r6_3",
+        "r6_2"
+      ],
+      [
+        "r6_0",
+        "r6_2",
+        "r6_1"
+      ],
+      [
+        "r11_0",
+        "r11_1",
+        "r11_2"
+      ],
+      [
+        "r11_0",
+        "r11_2",
+        "r11_3"
+      ]
+    ]
+  }
+}
