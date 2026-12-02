@@ -1,5 +1,0 @@
-{
-  "format": 2,
-  "model": "neiro_forest_pine",
-  "parts": {}
-}
