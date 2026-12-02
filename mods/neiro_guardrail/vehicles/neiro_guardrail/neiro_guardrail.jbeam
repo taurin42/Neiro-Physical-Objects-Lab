@@ -1,0 +1,5152 @@
+{
+  "neiro_guardrail": {
+    "information": {
+      "authors": "Neiro",
+      "name": "Driveable Guardrail"
+    },
+    "slotType": "main",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "ngGuardDrive"
+      ]
+    ],
+    "refNodes": [
+      [
+        "ref:",
+        "back:",
+        "left:",
+        "up:"
+      ],
+      [
+        "origin",
+        "back",
+        "left",
+        "up"
+      ]
+    ],
+    "cameraExternal": {
+      "distance": 9,
+      "distanceMin": 2,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0.6
+      }
+    },
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      [
+        "r0_0",
+        0.095,
+        -4,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r0_1",
+        0.212,
+        -4,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r0_2",
+        0.212,
+        -4,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r0_3",
+        0.095,
+        -4,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r1_0",
+        0.095,
+        -3.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r1_1",
+        0.212,
+        -3.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r1_2",
+        0.212,
+        -3.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r1_3",
+        0.095,
+        -3.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r2_0",
+        0.095,
+        -3,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r2_1",
+        0.212,
+        -3,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r2_2",
+        0.212,
+        -3,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r2_3",
+        0.095,
+        -3,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r3_0",
+        0.095,
+        -2.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r3_1",
+        0.212,
+        -2.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r3_2",
+        0.212,
+        -2.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r3_3",
+        0.095,
+        -2.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r4_0",
+        0.095,
+        -2,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r4_1",
+        0.212,
+        -2,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r4_2",
+        0.212,
+        -2,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r4_3",
+        0.095,
+        -2,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r5_0",
+        0.095,
+        -1.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r5_1",
+        0.212,
+        -1.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r5_2",
+        0.212,
+        -1.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r5_3",
+        0.095,
+        -1.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r6_0",
+        0.095,
+        -1,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r6_1",
+        0.212,
+        -1,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r6_2",
+        0.212,
+        -1,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r6_3",
+        0.095,
+        -1,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r7_0",
+        0.095,
+        -0.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r7_1",
+        0.212,
+        -0.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r7_2",
+        0.212,
+        -0.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r7_3",
+        0.095,
+        -0.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r8_0",
+        0.095,
+        0,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r8_1",
+        0.212,
+        0,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r8_2",
+        0.212,
+        0,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r8_3",
+        0.095,
+        0,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r9_0",
+        0.095,
+        0.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r9_1",
+        0.212,
+        0.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r9_2",
+        0.212,
+        0.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r9_3",
+        0.095,
+        0.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r10_0",
+        0.095,
+        1,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r10_1",
+        0.212,
+        1,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r10_2",
+        0.212,
+        1,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r10_3",
+        0.095,
+        1,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r11_0",
+        0.095,
+        1.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r11_1",
+        0.212,
+        1.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r11_2",
+        0.212,
+        1.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r11_3",
+        0.095,
+        1.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r12_0",
+        0.095,
+        2,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r12_1",
+        0.212,
+        2,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r12_2",
+        0.212,
+        2,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r12_3",
+        0.095,
+        2,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r13_0",
+        0.095,
+        2.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r13_1",
+        0.212,
+        2.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r13_2",
+        0.212,
+        2.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r13_3",
+        0.095,
+        2.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r14_0",
+        0.095,
+        3,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r14_1",
+        0.212,
+        3,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r14_2",
+        0.212,
+        3,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r14_3",
+        0.095,
+        3,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r15_0",
+        0.095,
+        3.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r15_1",
+        0.212,
+        3.5,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r15_2",
+        0.212,
+        3.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r15_3",
+        0.095,
+        3.5,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r16_0",
+        0.095,
+        4,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r16_1",
+        0.212,
+        4,
+        0.49,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r16_2",
+        0.212,
+        4,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "r16_3",
+        0.095,
+        4,
+        0.81,
+        {
+          "group": "rail",
+          "nodeWeight": 1.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0b0",
+        -0.1,
+        -3.665,
+        0.005,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0b1",
+        0.035,
+        -3.665,
+        0.005,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0b2",
+        0.035,
+        -3.535,
+        0.005,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0b3",
+        -0.1,
+        -3.535,
+        0.005,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0w0",
+        -0.1,
+        -3.665,
+        0.32,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0w1",
+        0.035,
+        -3.665,
+        0.32,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0w2",
+        0.035,
+        -3.535,
+        0.32,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0w3",
+        -0.1,
+        -3.535,
+        0.32,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0t0",
+        -0.1,
+        -3.665,
+        0.73,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0t1",
+        0.035,
+        -3.665,
+        0.73,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0t2",
+        0.035,
+        -3.535,
+        0.73,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post0t3",
+        -0.1,
+        -3.535,
+        0.73,
+        {
+          "group": "post0",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1b0",
+        -0.1,
+        -1.865,
+        0.005,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1b1",
+        0.035,
+        -1.865,
+        0.005,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1b2",
+        0.035,
+        -1.735,
+        0.005,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1b3",
+        -0.1,
+        -1.735,
+        0.005,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1w0",
+        -0.1,
+        -1.865,
+        0.32,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1w1",
+        0.035,
+        -1.865,
+        0.32,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1w2",
+        0.035,
+        -1.735,
+        0.32,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1w3",
+        -0.1,
+        -1.735,
+        0.32,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1t0",
+        -0.1,
+        -1.865,
+        0.73,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1t1",
+        0.035,
+        -1.865,
+        0.73,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1t2",
+        0.035,
+        -1.735,
+        0.73,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post1t3",
+        -0.1,
+        -1.735,
+        0.73,
+        {
+          "group": "post1",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2b0",
+        -0.1,
+        -0.065,
+        0.005,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2b1",
+        0.035,
+        -0.065,
+        0.005,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2b2",
+        0.035,
+        0.065,
+        0.005,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2b3",
+        -0.1,
+        0.065,
+        0.005,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2w0",
+        -0.1,
+        -0.065,
+        0.32,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2w1",
+        0.035,
+        -0.065,
+        0.32,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2w2",
+        0.035,
+        0.065,
+        0.32,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2w3",
+        -0.1,
+        0.065,
+        0.32,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2t0",
+        -0.1,
+        -0.065,
+        0.73,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2t1",
+        0.035,
+        -0.065,
+        0.73,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2t2",
+        0.035,
+        0.065,
+        0.73,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post2t3",
+        -0.1,
+        0.065,
+        0.73,
+        {
+          "group": "post2",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3b0",
+        -0.1,
+        1.735,
+        0.005,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3b1",
+        0.035,
+        1.735,
+        0.005,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3b2",
+        0.035,
+        1.865,
+        0.005,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3b3",
+        -0.1,
+        1.865,
+        0.005,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3w0",
+        -0.1,
+        1.735,
+        0.32,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3w1",
+        0.035,
+        1.735,
+        0.32,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3w2",
+        0.035,
+        1.865,
+        0.32,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3w3",
+        -0.1,
+        1.865,
+        0.32,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3t0",
+        -0.1,
+        1.735,
+        0.73,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3t1",
+        0.035,
+        1.735,
+        0.73,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3t2",
+        0.035,
+        1.865,
+        0.73,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post3t3",
+        -0.1,
+        1.865,
+        0.73,
+        {
+          "group": "post3",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4b0",
+        -0.1,
+        3.535,
+        0.005,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4b1",
+        0.035,
+        3.535,
+        0.005,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4b2",
+        0.035,
+        3.665,
+        0.005,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4b3",
+        -0.1,
+        3.665,
+        0.005,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4w0",
+        -0.1,
+        3.535,
+        0.32,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4w1",
+        0.035,
+        3.535,
+        0.32,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4w2",
+        0.035,
+        3.665,
+        0.32,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4w3",
+        -0.1,
+        3.665,
+        0.32,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4t0",
+        -0.1,
+        3.535,
+        0.73,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4t1",
+        0.035,
+        3.535,
+        0.73,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4t2",
+        0.035,
+        3.665,
+        0.73,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "post4t3",
+        -0.1,
+        3.665,
+        0.73,
+        {
+          "group": "post4",
+          "nodeWeight": 3.8,
+          "fixed": false,
+          "collision": true,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "origin",
+        0,
+        0,
+        0.005,
+        {
+          "group": "anchor",
+          "nodeWeight": 1,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "back",
+        0,
+        0.35,
+        0.005,
+        {
+          "group": "anchor",
+          "nodeWeight": 1,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "left",
+        0.2,
+        0,
+        0.005,
+        {
+          "group": "anchor",
+          "nodeWeight": 1,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ],
+      [
+        "up",
+        0,
+        0,
+        0.21,
+        {
+          "group": "anchor",
+          "nodeWeight": 1,
+          "fixed": true,
+          "collision": false,
+          "nodeMaterial": "|NM_METAL",
+          "selfCollision": false
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 1500000,
+        "beamDamp": 135,
+        "beamDeform": 21000,
+        "beamStrength": 170000
+      },
+      [
+        "r0_0",
+        "r0_1"
+      ],
+      [
+        "r0_0",
+        "r0_2"
+      ],
+      [
+        "r0_0",
+        "r0_3"
+      ],
+      [
+        "r0_1",
+        "r0_2"
+      ],
+      [
+        "r0_1",
+        "r0_3"
+      ],
+      [
+        "r0_2",
+        "r0_3"
+      ],
+      [
+        "r1_0",
+        "r1_1"
+      ],
+      [
+        "r1_0",
+        "r1_2"
+      ],
+      [
+        "r1_0",
+        "r1_3"
+      ],
+      [
+        "r1_1",
+        "r1_2"
+      ],
+      [
+        "r1_1",
+        "r1_3"
+      ],
+      [
+        "r1_2",
+        "r1_3"
+      ],
+      [
+        "r0_0",
+        "r1_0"
+      ],
+      [
+        "r0_0",
+        "r1_1"
+      ],
+      [
+        "r0_0",
+        "r1_3"
+      ],
+      [
+        "r0_1",
+        "r1_1"
+      ],
+      [
+        "r0_1",
+        "r1_2"
+      ],
+      [
+        "r0_1",
+        "r1_0"
+      ],
+      [
+        "r0_2",
+        "r1_2"
+      ],
+      [
+        "r0_2",
+        "r1_3"
+      ],
+      [
+        "r0_2",
+        "r1_1"
+      ],
+      [
+        "r0_3",
+        "r1_3"
+      ],
+      [
+        "r0_3",
+        "r1_0"
+      ],
+      [
+        "r0_3",
+        "r1_2"
+      ],
+      [
+        "r2_0",
+        "r2_1"
+      ],
+      [
+        "r2_0",
+        "r2_2"
+      ],
+      [
+        "r2_0",
+        "r2_3"
+      ],
+      [
+        "r2_1",
+        "r2_2"
+      ],
+      [
+        "r2_1",
+        "r2_3"
+      ],
+      [
+        "r2_2",
+        "r2_3"
+      ],
+      [
+        "r1_0",
+        "r2_0"
+      ],
+      [
+        "r1_0",
+        "r2_1"
+      ],
+      [
+        "r1_0",
+        "r2_3"
+      ],
+      [
+        "r1_1",
+        "r2_1"
+      ],
+      [
+        "r1_1",
+        "r2_2"
+      ],
+      [
+        "r1_1",
+        "r2_0"
+      ],
+      [
+        "r1_2",
+        "r2_2"
+      ],
+      [
+        "r1_2",
+        "r2_3"
+      ],
+      [
+        "r1_2",
+        "r2_1"
+      ],
+      [
+        "r1_3",
+        "r2_3"
+      ],
+      [
+        "r1_3",
+        "r2_0"
+      ],
+      [
+        "r1_3",
+        "r2_2"
+      ],
+      [
+        "r3_0",
+        "r3_1"
+      ],
+      [
+        "r3_0",
+        "r3_2"
+      ],
+      [
+        "r3_0",
+        "r3_3"
+      ],
+      [
+        "r3_1",
+        "r3_2"
+      ],
+      [
+        "r3_1",
+        "r3_3"
+      ],
+      [
+        "r3_2",
+        "r3_3"
+      ],
+      [
+        "r2_0",
+        "r3_0"
+      ],
+      [
+        "r2_0",
+        "r3_1"
+      ],
+      [
+        "r2_0",
+        "r3_3"
+      ],
+      [
+        "r2_1",
+        "r3_1"
+      ],
+      [
+        "r2_1",
+        "r3_2"
+      ],
+      [
+        "r2_1",
+        "r3_0"
+      ],
+      [
+        "r2_2",
+        "r3_2"
+      ],
+      [
+        "r2_2",
+        "r3_3"
+      ],
+      [
+        "r2_2",
+        "r3_1"
+      ],
+      [
+        "r2_3",
+        "r3_3"
+      ],
+      [
+        "r2_3",
+        "r3_0"
+      ],
+      [
+        "r2_3",
+        "r3_2"
+      ],
+      [
+        "r4_0",
+        "r4_1"
+      ],
+      [
+        "r4_0",
+        "r4_2"
+      ],
+      [
+        "r4_0",
+        "r4_3"
+      ],
+      [
+        "r4_1",
+        "r4_2"
+      ],
+      [
+        "r4_1",
+        "r4_3"
+      ],
+      [
+        "r4_2",
+        "r4_3"
+      ],
+      [
+        "r3_0",
+        "r4_0"
+      ],
+      [
+        "r3_0",
+        "r4_1"
+      ],
+      [
+        "r3_0",
+        "r4_3"
+      ],
+      [
+        "r3_1",
+        "r4_1"
+      ],
+      [
+        "r3_1",
+        "r4_2"
+      ],
+      [
+        "r3_1",
+        "r4_0"
+      ],
+      [
+        "r3_2",
+        "r4_2"
+      ],
+      [
+        "r3_2",
+        "r4_3"
+      ],
+      [
+        "r3_2",
+        "r4_1"
+      ],
+      [
+        "r3_3",
+        "r4_3"
+      ],
+      [
+        "r3_3",
+        "r4_0"
+      ],
+      [
+        "r3_3",
+        "r4_2"
+      ],
+      [
+        "r5_0",
+        "r5_1"
+      ],
+      [
+        "r5_0",
+        "r5_2"
+      ],
+      [
+        "r5_0",
+        "r5_3"
+      ],
+      [
+        "r5_1",
+        "r5_2"
+      ],
+      [
+        "r5_1",
+        "r5_3"
+      ],
+      [
+        "r5_2",
+        "r5_3"
+      ],
+      [
+        "r4_0",
+        "r5_0"
+      ],
+      [
+        "r4_0",
+        "r5_1"
+      ],
+      [
+        "r4_0",
+        "r5_3"
+      ],
+      [
+        "r4_1",
+        "r5_1"
+      ],
+      [
+        "r4_1",
+        "r5_2"
+      ],
+      [
+        "r4_1",
+        "r5_0"
+      ],
+      [
+        "r4_2",
+        "r5_2"
+      ],
+      [
+        "r4_2",
+        "r5_3"
+      ],
+      [
+        "r4_2",
+        "r5_1"
+      ],
+      [
+        "r4_3",
+        "r5_3"
+      ],
+      [
+        "r4_3",
+        "r5_0"
+      ],
+      [
+        "r4_3",
+        "r5_2"
+      ],
+      [
+        "r6_0",
+        "r6_1"
+      ],
+      [
+        "r6_0",
+        "r6_2"
+      ],
+      [
+        "r6_0",
+        "r6_3"
+      ],
+      [
+        "r6_1",
+        "r6_2"
+      ],
+      [
+        "r6_1",
+        "r6_3"
+      ],
+      [
+        "r6_2",
+        "r6_3"
+      ],
+      [
+        "r5_0",
+        "r6_0"
+      ],
+      [
+        "r5_0",
+        "r6_1"
+      ],
+      [
+        "r5_0",
+        "r6_3"
+      ],
+      [
+        "r5_1",
+        "r6_1"
+      ],
+      [
+        "r5_1",
+        "r6_2"
+      ],
+      [
+        "r5_1",
+        "r6_0"
+      ],
+      [
+        "r5_2",
+        "r6_2"
+      ],
+      [
+        "r5_2",
+        "r6_3"
+      ],
+      [
+        "r5_2",
+        "r6_1"
+      ],
+      [
+        "r5_3",
+        "r6_3"
+      ],
+      [
+        "r5_3",
+        "r6_0"
+      ],
+      [
+        "r5_3",
+        "r6_2"
+      ],
+      [
+        "r7_0",
+        "r7_1"
+      ],
+      [
+        "r7_0",
+        "r7_2"
+      ],
+      [
+        "r7_0",
+        "r7_3"
+      ],
+      [
+        "r7_1",
+        "r7_2"
+      ],
+      [
+        "r7_1",
+        "r7_3"
+      ],
+      [
+        "r7_2",
+        "r7_3"
+      ],
+      [
+        "r6_0",
+        "r7_0"
+      ],
+      [
+        "r6_0",
+        "r7_1"
+      ],
+      [
+        "r6_0",
+        "r7_3"
+      ],
+      [
+        "r6_1",
+        "r7_1"
+      ],
+      [
+        "r6_1",
+        "r7_2"
+      ],
+      [
+        "r6_1",
+        "r7_0"
+      ],
+      [
+        "r6_2",
+        "r7_2"
+      ],
+      [
+        "r6_2",
+        "r7_3"
+      ],
+      [
+        "r6_2",
+        "r7_1"
+      ],
+      [
+        "r6_3",
+        "r7_3"
+      ],
+      [
+        "r6_3",
+        "r7_0"
+      ],
+      [
+        "r6_3",
+        "r7_2"
+      ],
+      [
+        "r8_0",
+        "r8_1"
+      ],
+      [
+        "r8_0",
+        "r8_2"
+      ],
+      [
+        "r8_0",
+        "r8_3"
+      ],
+      [
+        "r8_1",
+        "r8_2"
+      ],
+      [
+        "r8_1",
+        "r8_3"
+      ],
+      [
+        "r8_2",
+        "r8_3"
+      ],
+      [
+        "r7_0",
+        "r8_0"
+      ],
+      [
+        "r7_0",
+        "r8_1"
+      ],
+      [
+        "r7_0",
+        "r8_3"
+      ],
+      [
+        "r7_1",
+        "r8_1"
+      ],
+      [
+        "r7_1",
+        "r8_2"
+      ],
+      [
+        "r7_1",
+        "r8_0"
+      ],
+      [
+        "r7_2",
+        "r8_2"
+      ],
+      [
+        "r7_2",
+        "r8_3"
+      ],
+      [
+        "r7_2",
+        "r8_1"
+      ],
+      [
+        "r7_3",
+        "r8_3"
+      ],
+      [
+        "r7_3",
+        "r8_0"
+      ],
+      [
+        "r7_3",
+        "r8_2"
+      ],
+      [
+        "r9_0",
+        "r9_1"
+      ],
+      [
+        "r9_0",
+        "r9_2"
+      ],
+      [
+        "r9_0",
+        "r9_3"
+      ],
+      [
+        "r9_1",
+        "r9_2"
+      ],
+      [
+        "r9_1",
+        "r9_3"
+      ],
+      [
+        "r9_2",
+        "r9_3"
+      ],
+      [
+        "r8_0",
+        "r9_0"
+      ],
+      [
+        "r8_0",
+        "r9_1"
+      ],
+      [
+        "r8_0",
+        "r9_3"
+      ],
+      [
+        "r8_1",
+        "r9_1"
+      ],
+      [
+        "r8_1",
+        "r9_2"
+      ],
+      [
+        "r8_1",
+        "r9_0"
+      ],
+      [
+        "r8_2",
+        "r9_2"
+      ],
+      [
+        "r8_2",
+        "r9_3"
+      ],
+      [
+        "r8_2",
+        "r9_1"
+      ],
+      [
+        "r8_3",
+        "r9_3"
+      ],
+      [
+        "r8_3",
+        "r9_0"
+      ],
+      [
+        "r8_3",
+        "r9_2"
+      ],
+      [
+        "r10_0",
+        "r10_1"
+      ],
+      [
+        "r10_0",
+        "r10_2"
+      ],
+      [
+        "r10_0",
+        "r10_3"
+      ],
+      [
+        "r10_1",
+        "r10_2"
+      ],
+      [
+        "r10_1",
+        "r10_3"
+      ],
+      [
+        "r10_2",
+        "r10_3"
+      ],
+      [
+        "r9_0",
+        "r10_0"
+      ],
+      [
+        "r9_0",
+        "r10_1"
+      ],
+      [
+        "r9_0",
+        "r10_3"
+      ],
+      [
+        "r9_1",
+        "r10_1"
+      ],
+      [
+        "r9_1",
+        "r10_2"
+      ],
+      [
+        "r9_1",
+        "r10_0"
+      ],
+      [
+        "r9_2",
+        "r10_2"
+      ],
+      [
+        "r9_2",
+        "r10_3"
+      ],
+      [
+        "r9_2",
+        "r10_1"
+      ],
+      [
+        "r9_3",
+        "r10_3"
+      ],
+      [
+        "r9_3",
+        "r10_0"
+      ],
+      [
+        "r9_3",
+        "r10_2"
+      ],
+      [
+        "r11_0",
+        "r11_1"
+      ],
+      [
+        "r11_0",
+        "r11_2"
+      ],
+      [
+        "r11_0",
+        "r11_3"
+      ],
+      [
+        "r11_1",
+        "r11_2"
+      ],
+      [
+        "r11_1",
+        "r11_3"
+      ],
+      [
+        "r11_2",
+        "r11_3"
+      ],
+      [
+        "r10_0",
+        "r11_0"
+      ],
+      [
+        "r10_0",
+        "r11_1"
+      ],
+      [
+        "r10_0",
+        "r11_3"
+      ],
+      [
+        "r10_1",
+        "r11_1"
+      ],
+      [
+        "r10_1",
+        "r11_2"
+      ],
+      [
+        "r10_1",
+        "r11_0"
+      ],
+      [
+        "r10_2",
+        "r11_2"
+      ],
+      [
+        "r10_2",
+        "r11_3"
+      ],
+      [
+        "r10_2",
+        "r11_1"
+      ],
+      [
+        "r10_3",
+        "r11_3"
+      ],
+      [
+        "r10_3",
+        "r11_0"
+      ],
+      [
+        "r10_3",
+        "r11_2"
+      ],
+      [
+        "r12_0",
+        "r12_1"
+      ],
+      [
+        "r12_0",
+        "r12_2"
+      ],
+      [
+        "r12_0",
+        "r12_3"
+      ],
+      [
+        "r12_1",
+        "r12_2"
+      ],
+      [
+        "r12_1",
+        "r12_3"
+      ],
+      [
+        "r12_2",
+        "r12_3"
+      ],
+      [
+        "r11_0",
+        "r12_0"
+      ],
+      [
+        "r11_0",
+        "r12_1"
+      ],
+      [
+        "r11_0",
+        "r12_3"
+      ],
+      [
+        "r11_1",
+        "r12_1"
+      ],
+      [
+        "r11_1",
+        "r12_2"
+      ],
+      [
+        "r11_1",
+        "r12_0"
+      ],
+      [
+        "r11_2",
+        "r12_2"
+      ],
+      [
+        "r11_2",
+        "r12_3"
+      ],
+      [
+        "r11_2",
+        "r12_1"
+      ],
+      [
+        "r11_3",
+        "r12_3"
+      ],
+      [
+        "r11_3",
+        "r12_0"
+      ],
+      [
+        "r11_3",
+        "r12_2"
+      ],
+      [
+        "r13_0",
+        "r13_1"
+      ],
+      [
+        "r13_0",
+        "r13_2"
+      ],
+      [
+        "r13_0",
+        "r13_3"
+      ],
+      [
+        "r13_1",
+        "r13_2"
+      ],
+      [
+        "r13_1",
+        "r13_3"
+      ],
+      [
+        "r13_2",
+        "r13_3"
+      ],
+      [
+        "r12_0",
+        "r13_0"
+      ],
+      [
+        "r12_0",
+        "r13_1"
+      ],
+      [
+        "r12_0",
+        "r13_3"
+      ],
+      [
+        "r12_1",
+        "r13_1"
+      ],
+      [
+        "r12_1",
+        "r13_2"
+      ],
+      [
+        "r12_1",
+        "r13_0"
+      ],
+      [
+        "r12_2",
+        "r13_2"
+      ],
+      [
+        "r12_2",
+        "r13_3"
+      ],
+      [
+        "r12_2",
+        "r13_1"
+      ],
+      [
+        "r12_3",
+        "r13_3"
+      ],
+      [
+        "r12_3",
+        "r13_0"
+      ],
+      [
+        "r12_3",
+        "r13_2"
+      ],
+      [
+        "r14_0",
+        "r14_1"
+      ],
+      [
+        "r14_0",
+        "r14_2"
+      ],
+      [
+        "r14_0",
+        "r14_3"
+      ],
+      [
+        "r14_1",
+        "r14_2"
+      ],
+      [
+        "r14_1",
+        "r14_3"
+      ],
+      [
+        "r14_2",
+        "r14_3"
+      ],
+      [
+        "r13_0",
+        "r14_0"
+      ],
+      [
+        "r13_0",
+        "r14_1"
+      ],
+      [
+        "r13_0",
+        "r14_3"
+      ],
+      [
+        "r13_1",
+        "r14_1"
+      ],
+      [
+        "r13_1",
+        "r14_2"
+      ],
+      [
+        "r13_1",
+        "r14_0"
+      ],
+      [
+        "r13_2",
+        "r14_2"
+      ],
+      [
+        "r13_2",
+        "r14_3"
+      ],
+      [
+        "r13_2",
+        "r14_1"
+      ],
+      [
+        "r13_3",
+        "r14_3"
+      ],
+      [
+        "r13_3",
+        "r14_0"
+      ],
+      [
+        "r13_3",
+        "r14_2"
+      ],
+      [
+        "r15_0",
+        "r15_1"
+      ],
+      [
+        "r15_0",
+        "r15_2"
+      ],
+      [
+        "r15_0",
+        "r15_3"
+      ],
+      [
+        "r15_1",
+        "r15_2"
+      ],
+      [
+        "r15_1",
+        "r15_3"
+      ],
+      [
+        "r15_2",
+        "r15_3"
+      ],
+      [
+        "r14_0",
+        "r15_0"
+      ],
+      [
+        "r14_0",
+        "r15_1"
+      ],
+      [
+        "r14_0",
+        "r15_3"
+      ],
+      [
+        "r14_1",
+        "r15_1"
+      ],
+      [
+        "r14_1",
+        "r15_2"
+      ],
+      [
+        "r14_1",
+        "r15_0"
+      ],
+      [
+        "r14_2",
+        "r15_2"
+      ],
+      [
+        "r14_2",
+        "r15_3"
+      ],
+      [
+        "r14_2",
+        "r15_1"
+      ],
+      [
+        "r14_3",
+        "r15_3"
+      ],
+      [
+        "r14_3",
+        "r15_0"
+      ],
+      [
+        "r14_3",
+        "r15_2"
+      ],
+      [
+        "r16_0",
+        "r16_1"
+      ],
+      [
+        "r16_0",
+        "r16_2"
+      ],
+      [
+        "r16_0",
+        "r16_3"
+      ],
+      [
+        "r16_1",
+        "r16_2"
+      ],
+      [
+        "r16_1",
+        "r16_3"
+      ],
+      [
+        "r16_2",
+        "r16_3"
+      ],
+      [
+        "r15_0",
+        "r16_0"
+      ],
+      [
+        "r15_0",
+        "r16_1"
+      ],
+      [
+        "r15_0",
+        "r16_3"
+      ],
+      [
+        "r15_1",
+        "r16_1"
+      ],
+      [
+        "r15_1",
+        "r16_2"
+      ],
+      [
+        "r15_1",
+        "r16_0"
+      ],
+      [
+        "r15_2",
+        "r16_2"
+      ],
+      [
+        "r15_2",
+        "r16_3"
+      ],
+      [
+        "r15_2",
+        "r16_1"
+      ],
+      [
+        "r15_3",
+        "r16_3"
+      ],
+      [
+        "r15_3",
+        "r16_0"
+      ],
+      [
+        "r15_3",
+        "r16_2"
+      ],
+      {
+        "beamSpring": 1100000,
+        "beamDamp": 160,
+        "beamDeform": 15500,
+        "beamStrength": 145000
+      },
+      [
+        "post0w0",
+        "post0w1"
+      ],
+      [
+        "post0w0",
+        "post0w2"
+      ],
+      [
+        "post0w0",
+        "post0w3"
+      ],
+      [
+        "post0w1",
+        "post0w2"
+      ],
+      [
+        "post0w1",
+        "post0w3"
+      ],
+      [
+        "post0w2",
+        "post0w3"
+      ],
+      [
+        "post0t0",
+        "post0t1"
+      ],
+      [
+        "post0t0",
+        "post0t2"
+      ],
+      [
+        "post0t0",
+        "post0t3"
+      ],
+      [
+        "post0t1",
+        "post0t2"
+      ],
+      [
+        "post0t1",
+        "post0t3"
+      ],
+      [
+        "post0t2",
+        "post0t3"
+      ],
+      [
+        "post0b0",
+        "post0w0"
+      ],
+      [
+        "post0b0",
+        "post0w1"
+      ],
+      [
+        "post0b0",
+        "post0w3"
+      ],
+      [
+        "post0b1",
+        "post0w1"
+      ],
+      [
+        "post0b1",
+        "post0w2"
+      ],
+      [
+        "post0b1",
+        "post0w0"
+      ],
+      [
+        "post0b2",
+        "post0w2"
+      ],
+      [
+        "post0b2",
+        "post0w3"
+      ],
+      [
+        "post0b2",
+        "post0w1"
+      ],
+      [
+        "post0b3",
+        "post0w3"
+      ],
+      [
+        "post0b3",
+        "post0w0"
+      ],
+      [
+        "post0b3",
+        "post0w2"
+      ],
+      [
+        "post0w0",
+        "post0t0"
+      ],
+      [
+        "post0w0",
+        "post0t1"
+      ],
+      [
+        "post0w0",
+        "post0t3"
+      ],
+      [
+        "post0w1",
+        "post0t1"
+      ],
+      [
+        "post0w1",
+        "post0t2"
+      ],
+      [
+        "post0w1",
+        "post0t0"
+      ],
+      [
+        "post0w2",
+        "post0t2"
+      ],
+      [
+        "post0w2",
+        "post0t3"
+      ],
+      [
+        "post0w2",
+        "post0t1"
+      ],
+      [
+        "post0w3",
+        "post0t3"
+      ],
+      [
+        "post0w3",
+        "post0t0"
+      ],
+      [
+        "post0w3",
+        "post0t2"
+      ],
+      {
+        "beamSpring": 750000,
+        "beamDamp": 85,
+        "beamDeform": 14500,
+        "beamStrength": 48000
+      },
+      [
+        "post0t0",
+        "r1_0"
+      ],
+      [
+        "post0t0",
+        "r1_1"
+      ],
+      [
+        "post0t1",
+        "r1_1"
+      ],
+      [
+        "post0t1",
+        "r1_2"
+      ],
+      [
+        "post0t2",
+        "r1_2"
+      ],
+      [
+        "post0t2",
+        "r1_3"
+      ],
+      [
+        "post0t3",
+        "r1_3"
+      ],
+      [
+        "post0t3",
+        "r1_0"
+      ],
+      {
+        "beamSpring": 1100000,
+        "beamDamp": 160,
+        "beamDeform": 15500,
+        "beamStrength": 145000
+      },
+      [
+        "post1w0",
+        "post1w1"
+      ],
+      [
+        "post1w0",
+        "post1w2"
+      ],
+      [
+        "post1w0",
+        "post1w3"
+      ],
+      [
+        "post1w1",
+        "post1w2"
+      ],
+      [
+        "post1w1",
+        "post1w3"
+      ],
+      [
+        "post1w2",
+        "post1w3"
+      ],
+      [
+        "post1t0",
+        "post1t1"
+      ],
+      [
+        "post1t0",
+        "post1t2"
+      ],
+      [
+        "post1t0",
+        "post1t3"
+      ],
+      [
+        "post1t1",
+        "post1t2"
+      ],
+      [
+        "post1t1",
+        "post1t3"
+      ],
+      [
+        "post1t2",
+        "post1t3"
+      ],
+      [
+        "post1b0",
+        "post1w0"
+      ],
+      [
+        "post1b0",
+        "post1w1"
+      ],
+      [
+        "post1b0",
+        "post1w3"
+      ],
+      [
+        "post1b1",
+        "post1w1"
+      ],
+      [
+        "post1b1",
+        "post1w2"
+      ],
+      [
+        "post1b1",
+        "post1w0"
+      ],
+      [
+        "post1b2",
+        "post1w2"
+      ],
+      [
+        "post1b2",
+        "post1w3"
+      ],
+      [
+        "post1b2",
+        "post1w1"
+      ],
+      [
+        "post1b3",
+        "post1w3"
+      ],
+      [
+        "post1b3",
+        "post1w0"
+      ],
+      [
+        "post1b3",
+        "post1w2"
+      ],
+      [
+        "post1w0",
+        "post1t0"
+      ],
+      [
+        "post1w0",
+        "post1t1"
+      ],
+      [
+        "post1w0",
+        "post1t3"
+      ],
+      [
+        "post1w1",
+        "post1t1"
+      ],
+      [
+        "post1w1",
+        "post1t2"
+      ],
+      [
+        "post1w1",
+        "post1t0"
+      ],
+      [
+        "post1w2",
+        "post1t2"
+      ],
+      [
+        "post1w2",
+        "post1t3"
+      ],
+      [
+        "post1w2",
+        "post1t1"
+      ],
+      [
+        "post1w3",
+        "post1t3"
+      ],
+      [
+        "post1w3",
+        "post1t0"
+      ],
+      [
+        "post1w3",
+        "post1t2"
+      ],
+      {
+        "beamSpring": 750000,
+        "beamDamp": 85,
+        "beamDeform": 14500,
+        "beamStrength": 48000
+      },
+      [
+        "post1t0",
+        "r4_0"
+      ],
+      [
+        "post1t0",
+        "r4_1"
+      ],
+      [
+        "post1t1",
+        "r4_1"
+      ],
+      [
+        "post1t1",
+        "r4_2"
+      ],
+      [
+        "post1t2",
+        "r4_2"
+      ],
+      [
+        "post1t2",
+        "r4_3"
+      ],
+      [
+        "post1t3",
+        "r4_3"
+      ],
+      [
+        "post1t3",
+        "r4_0"
+      ],
+      {
+        "beamSpring": 1100000,
+        "beamDamp": 160,
+        "beamDeform": 15500,
+        "beamStrength": 145000
+      },
+      [
+        "post2w0",
+        "post2w1"
+      ],
+      [
+        "post2w0",
+        "post2w2"
+      ],
+      [
+        "post2w0",
+        "post2w3"
+      ],
+      [
+        "post2w1",
+        "post2w2"
+      ],
+      [
+        "post2w1",
+        "post2w3"
+      ],
+      [
+        "post2w2",
+        "post2w3"
+      ],
+      [
+        "post2t0",
+        "post2t1"
+      ],
+      [
+        "post2t0",
+        "post2t2"
+      ],
+      [
+        "post2t0",
+        "post2t3"
+      ],
+      [
+        "post2t1",
+        "post2t2"
+      ],
+      [
+        "post2t1",
+        "post2t3"
+      ],
+      [
+        "post2t2",
+        "post2t3"
+      ],
+      [
+        "post2b0",
+        "post2w0"
+      ],
+      [
+        "post2b0",
+        "post2w1"
+      ],
+      [
+        "post2b0",
+        "post2w3"
+      ],
+      [
+        "post2b1",
+        "post2w1"
+      ],
+      [
+        "post2b1",
+        "post2w2"
+      ],
+      [
+        "post2b1",
+        "post2w0"
+      ],
+      [
+        "post2b2",
+        "post2w2"
+      ],
+      [
+        "post2b2",
+        "post2w3"
+      ],
+      [
+        "post2b2",
+        "post2w1"
+      ],
+      [
+        "post2b3",
+        "post2w3"
+      ],
+      [
+        "post2b3",
+        "post2w0"
+      ],
+      [
+        "post2b3",
+        "post2w2"
+      ],
+      [
+        "post2w0",
+        "post2t0"
+      ],
+      [
+        "post2w0",
+        "post2t1"
+      ],
+      [
+        "post2w0",
+        "post2t3"
+      ],
+      [
+        "post2w1",
+        "post2t1"
+      ],
+      [
+        "post2w1",
+        "post2t2"
+      ],
+      [
+        "post2w1",
+        "post2t0"
+      ],
+      [
+        "post2w2",
+        "post2t2"
+      ],
+      [
+        "post2w2",
+        "post2t3"
+      ],
+      [
+        "post2w2",
+        "post2t1"
+      ],
+      [
+        "post2w3",
+        "post2t3"
+      ],
+      [
+        "post2w3",
+        "post2t0"
+      ],
+      [
+        "post2w3",
+        "post2t2"
+      ],
+      {
+        "beamSpring": 750000,
+        "beamDamp": 85,
+        "beamDeform": 14500,
+        "beamStrength": 48000
+      },
+      [
+        "post2t0",
+        "r8_0"
+      ],
+      [
+        "post2t0",
+        "r8_1"
+      ],
+      [
+        "post2t1",
+        "r8_1"
+      ],
+      [
+        "post2t1",
+        "r8_2"
+      ],
+      [
+        "post2t2",
+        "r8_2"
+      ],
+      [
+        "post2t2",
+        "r8_3"
+      ],
+      [
+        "post2t3",
+        "r8_3"
+      ],
+      [
+        "post2t3",
+        "r8_0"
+      ],
+      {
+        "beamSpring": 1100000,
+        "beamDamp": 160,
+        "beamDeform": 15500,
+        "beamStrength": 145000
+      },
+      [
+        "post3w0",
+        "post3w1"
+      ],
+      [
+        "post3w0",
+        "post3w2"
+      ],
+      [
+        "post3w0",
+        "post3w3"
+      ],
+      [
+        "post3w1",
+        "post3w2"
+      ],
+      [
+        "post3w1",
+        "post3w3"
+      ],
+      [
+        "post3w2",
+        "post3w3"
+      ],
+      [
+        "post3t0",
+        "post3t1"
+      ],
+      [
+        "post3t0",
+        "post3t2"
+      ],
+      [
+        "post3t0",
+        "post3t3"
+      ],
+      [
+        "post3t1",
+        "post3t2"
+      ],
+      [
+        "post3t1",
+        "post3t3"
+      ],
+      [
+        "post3t2",
+        "post3t3"
+      ],
+      [
+        "post3b0",
+        "post3w0"
+      ],
+      [
+        "post3b0",
+        "post3w1"
+      ],
+      [
+        "post3b0",
+        "post3w3"
+      ],
+      [
+        "post3b1",
+        "post3w1"
+      ],
+      [
+        "post3b1",
+        "post3w2"
+      ],
+      [
+        "post3b1",
+        "post3w0"
+      ],
+      [
+        "post3b2",
+        "post3w2"
+      ],
+      [
+        "post3b2",
+        "post3w3"
+      ],
+      [
+        "post3b2",
+        "post3w1"
+      ],
+      [
+        "post3b3",
+        "post3w3"
+      ],
+      [
+        "post3b3",
+        "post3w0"
+      ],
+      [
+        "post3b3",
+        "post3w2"
+      ],
+      [
+        "post3w0",
+        "post3t0"
+      ],
+      [
+        "post3w0",
+        "post3t1"
+      ],
+      [
+        "post3w0",
+        "post3t3"
+      ],
+      [
+        "post3w1",
+        "post3t1"
+      ],
+      [
+        "post3w1",
+        "post3t2"
+      ],
+      [
+        "post3w1",
+        "post3t0"
+      ],
+      [
+        "post3w2",
+        "post3t2"
+      ],
+      [
+        "post3w2",
+        "post3t3"
+      ],
+      [
+        "post3w2",
+        "post3t1"
+      ],
+      [
+        "post3w3",
+        "post3t3"
+      ],
+      [
+        "post3w3",
+        "post3t0"
+      ],
+      [
+        "post3w3",
+        "post3t2"
+      ],
+      {
+        "beamSpring": 750000,
+        "beamDamp": 85,
+        "beamDeform": 14500,
+        "beamStrength": 48000
+      },
+      [
+        "post3t0",
+        "r12_0"
+      ],
+      [
+        "post3t0",
+        "r12_1"
+      ],
+      [
+        "post3t1",
+        "r12_1"
+      ],
+      [
+        "post3t1",
+        "r12_2"
+      ],
+      [
+        "post3t2",
+        "r12_2"
+      ],
+      [
+        "post3t2",
+        "r12_3"
+      ],
+      [
+        "post3t3",
+        "r12_3"
+      ],
+      [
+        "post3t3",
+        "r12_0"
+      ],
+      {
+        "beamSpring": 1100000,
+        "beamDamp": 160,
+        "beamDeform": 15500,
+        "beamStrength": 145000
+      },
+      [
+        "post4w0",
+        "post4w1"
+      ],
+      [
+        "post4w0",
+        "post4w2"
+      ],
+      [
+        "post4w0",
+        "post4w3"
+      ],
+      [
+        "post4w1",
+        "post4w2"
+      ],
+      [
+        "post4w1",
+        "post4w3"
+      ],
+      [
+        "post4w2",
+        "post4w3"
+      ],
+      [
+        "post4t0",
+        "post4t1"
+      ],
+      [
+        "post4t0",
+        "post4t2"
+      ],
+      [
+        "post4t0",
+        "post4t3"
+      ],
+      [
+        "post4t1",
+        "post4t2"
+      ],
+      [
+        "post4t1",
+        "post4t3"
+      ],
+      [
+        "post4t2",
+        "post4t3"
+      ],
+      [
+        "post4b0",
+        "post4w0"
+      ],
+      [
+        "post4b0",
+        "post4w1"
+      ],
+      [
+        "post4b0",
+        "post4w3"
+      ],
+      [
+        "post4b1",
+        "post4w1"
+      ],
+      [
+        "post4b1",
+        "post4w2"
+      ],
+      [
+        "post4b1",
+        "post4w0"
+      ],
+      [
+        "post4b2",
+        "post4w2"
+      ],
+      [
+        "post4b2",
+        "post4w3"
+      ],
+      [
+        "post4b2",
+        "post4w1"
+      ],
+      [
+        "post4b3",
+        "post4w3"
+      ],
+      [
+        "post4b3",
+        "post4w0"
+      ],
+      [
+        "post4b3",
+        "post4w2"
+      ],
+      [
+        "post4w0",
+        "post4t0"
+      ],
+      [
+        "post4w0",
+        "post4t1"
+      ],
+      [
+        "post4w0",
+        "post4t3"
+      ],
+      [
+        "post4w1",
+        "post4t1"
+      ],
+      [
+        "post4w1",
+        "post4t2"
+      ],
+      [
+        "post4w1",
+        "post4t0"
+      ],
+      [
+        "post4w2",
+        "post4t2"
+      ],
+      [
+        "post4w2",
+        "post4t3"
+      ],
+      [
+        "post4w2",
+        "post4t1"
+      ],
+      [
+        "post4w3",
+        "post4t3"
+      ],
+      [
+        "post4w3",
+        "post4t0"
+      ],
+      [
+        "post4w3",
+        "post4t2"
+      ],
+      {
+        "beamSpring": 750000,
+        "beamDamp": 85,
+        "beamDeform": 14500,
+        "beamStrength": 48000
+      },
+      [
+        "post4t0",
+        "r15_0"
+      ],
+      [
+        "post4t0",
+        "r15_1"
+      ],
+      [
+        "post4t1",
+        "r15_1"
+      ],
+      [
+        "post4t1",
+        "r15_2"
+      ],
+      [
+        "post4t2",
+        "r15_2"
+      ],
+      [
+        "post4t2",
+        "r15_3"
+      ],
+      [
+        "post4t3",
+        "r15_3"
+      ],
+      [
+        "post4t3",
+        "r15_0"
+      ]
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      [
+        "r0_0",
+        "r1_0",
+        "r1_1"
+      ],
+      [
+        "r0_0",
+        "r1_1",
+        "r0_1"
+      ],
+      [
+        "r0_1",
+        "r1_1",
+        "r1_2"
+      ],
+      [
+        "r0_1",
+        "r1_2",
+        "r0_2"
+      ],
+      [
+        "r0_2",
+        "r1_2",
+        "r1_3"
+      ],
+      [
+        "r0_2",
+        "r1_3",
+        "r0_3"
+      ],
+      [
+        "r0_3",
+        "r1_3",
+        "r1_0"
+      ],
+      [
+        "r0_3",
+        "r1_0",
+        "r0_0"
+      ],
+      [
+        "r1_0",
+        "r2_0",
+        "r2_1"
+      ],
+      [
+        "r1_0",
+        "r2_1",
+        "r1_1"
+      ],
+      [
+        "r1_1",
+        "r2_1",
+        "r2_2"
+      ],
+      [
+        "r1_1",
+        "r2_2",
+        "r1_2"
+      ],
+      [
+        "r1_2",
+        "r2_2",
+        "r2_3"
+      ],
+      [
+        "r1_2",
+        "r2_3",
+        "r1_3"
+      ],
+      [
+        "r1_3",
+        "r2_3",
+        "r2_0"
+      ],
+      [
+        "r1_3",
+        "r2_0",
+        "r1_0"
+      ],
+      [
+        "r2_0",
+        "r3_0",
+        "r3_1"
+      ],
+      [
+        "r2_0",
+        "r3_1",
+        "r2_1"
+      ],
+      [
+        "r2_1",
+        "r3_1",
+        "r3_2"
+      ],
+      [
+        "r2_1",
+        "r3_2",
+        "r2_2"
+      ],
+      [
+        "r2_2",
+        "r3_2",
+        "r3_3"
+      ],
+      [
+        "r2_2",
+        "r3_3",
+        "r2_3"
+      ],
+      [
+        "r2_3",
+        "r3_3",
+        "r3_0"
+      ],
+      [
+        "r2_3",
+        "r3_0",
+        "r2_0"
+      ],
+      [
+        "r3_0",
+        "r4_0",
+        "r4_1"
+      ],
+      [
+        "r3_0",
+        "r4_1",
+        "r3_1"
+      ],
+      [
+        "r3_1",
+        "r4_1",
+        "r4_2"
+      ],
+      [
+        "r3_1",
+        "r4_2",
+        "r3_2"
+      ],
+      [
+        "r3_2",
+        "r4_2",
+        "r4_3"
+      ],
+      [
+        "r3_2",
+        "r4_3",
+        "r3_3"
+      ],
+      [
+        "r3_3",
+        "r4_3",
+        "r4_0"
+      ],
+      [
+        "r3_3",
+        "r4_0",
+        "r3_0"
+      ],
+      [
+        "r4_0",
+        "r5_0",
+        "r5_1"
+      ],
+      [
+        "r4_0",
+        "r5_1",
+        "r4_1"
+      ],
+      [
+        "r4_1",
+        "r5_1",
+        "r5_2"
+      ],
+      [
+        "r4_1",
+        "r5_2",
+        "r4_2"
+      ],
+      [
+        "r4_2",
+        "r5_2",
+        "r5_3"
+      ],
+      [
+        "r4_2",
+        "r5_3",
+        "r4_3"
+      ],
+      [
+        "r4_3",
+        "r5_3",
+        "r5_0"
+      ],
+      [
+        "r4_3",
+        "r5_0",
+        "r4_0"
+      ],
+      [
+        "r5_0",
+        "r6_0",
+        "r6_1"
+      ],
+      [
+        "r5_0",
+        "r6_1",
+        "r5_1"
+      ],
+      [
+        "r5_1",
+        "r6_1",
+        "r6_2"
+      ],
+      [
+        "r5_1",
+        "r6_2",
+        "r5_2"
+      ],
+      [
+        "r5_2",
+        "r6_2",
+        "r6_3"
+      ],
+      [
+        "r5_2",
+        "r6_3",
+        "r5_3"
+      ],
+      [
+        "r5_3",
+        "r6_3",
+        "r6_0"
+      ],
+      [
+        "r5_3",
+        "r6_0",
+        "r5_0"
+      ],
+      [
+        "r6_0",
+        "r7_0",
+        "r7_1"
+      ],
+      [
+        "r6_0",
+        "r7_1",
+        "r6_1"
+      ],
+      [
+        "r6_1",
+        "r7_1",
+        "r7_2"
+      ],
+      [
+        "r6_1",
+        "r7_2",
+        "r6_2"
+      ],
+      [
+        "r6_2",
+        "r7_2",
+        "r7_3"
+      ],
+      [
+        "r6_2",
+        "r7_3",
+        "r6_3"
+      ],
+      [
+        "r6_3",
+        "r7_3",
+        "r7_0"
+      ],
+      [
+        "r6_3",
+        "r7_0",
+        "r6_0"
+      ],
+      [
+        "r7_0",
+        "r8_0",
+        "r8_1"
+      ],
+      [
+        "r7_0",
+        "r8_1",
+        "r7_1"
+      ],
+      [
+        "r7_1",
+        "r8_1",
+        "r8_2"
+      ],
+      [
+        "r7_1",
+        "r8_2",
+        "r7_2"
+      ],
+      [
+        "r7_2",
+        "r8_2",
+        "r8_3"
+      ],
+      [
+        "r7_2",
+        "r8_3",
+        "r7_3"
+      ],
+      [
+        "r7_3",
+        "r8_3",
+        "r8_0"
+      ],
+      [
+        "r7_3",
+        "r8_0",
+        "r7_0"
+      ],
+      [
+        "r8_0",
+        "r9_0",
+        "r9_1"
+      ],
+      [
+        "r8_0",
+        "r9_1",
+        "r8_1"
+      ],
+      [
+        "r8_1",
+        "r9_1",
+        "r9_2"
+      ],
+      [
+        "r8_1",
+        "r9_2",
+        "r8_2"
+      ],
+      [
+        "r8_2",
+        "r9_2",
+        "r9_3"
+      ],
+      [
+        "r8_2",
+        "r9_3",
+        "r8_3"
+      ],
+      [
+        "r8_3",
+        "r9_3",
+        "r9_0"
+      ],
+      [
+        "r8_3",
+        "r9_0",
+        "r8_0"
+      ],
+      [
+        "r9_0",
+        "r10_0",
+        "r10_1"
+      ],
+      [
+        "r9_0",
+        "r10_1",
+        "r9_1"
+      ],
+      [
+        "r9_1",
+        "r10_1",
+        "r10_2"
+      ],
+      [
+        "r9_1",
+        "r10_2",
+        "r9_2"
+      ],
+      [
+        "r9_2",
+        "r10_2",
+        "r10_3"
+      ],
+      [
+        "r9_2",
+        "r10_3",
+        "r9_3"
+      ],
+      [
+        "r9_3",
+        "r10_3",
+        "r10_0"
+      ],
+      [
+        "r9_3",
+        "r10_0",
+        "r9_0"
+      ],
+      [
+        "r10_0",
+        "r11_0",
+        "r11_1"
+      ],
+      [
+        "r10_0",
+        "r11_1",
+        "r10_1"
+      ],
+      [
+        "r10_1",
+        "r11_1",
+        "r11_2"
+      ],
+      [
+        "r10_1",
+        "r11_2",
+        "r10_2"
+      ],
+      [
+        "r10_2",
+        "r11_2",
+        "r11_3"
+      ],
+      [
+        "r10_2",
+        "r11_3",
+        "r10_3"
+      ],
+      [
+        "r10_3",
+        "r11_3",
+        "r11_0"
+      ],
+      [
+        "r10_3",
+        "r11_0",
+        "r10_0"
+      ],
+      [
+        "r11_0",
+        "r12_0",
+        "r12_1"
+      ],
+      [
+        "r11_0",
+        "r12_1",
+        "r11_1"
+      ],
+      [
+        "r11_1",
+        "r12_1",
+        "r12_2"
+      ],
+      [
+        "r11_1",
+        "r12_2",
+        "r11_2"
+      ],
+      [
+        "r11_2",
+        "r12_2",
+        "r12_3"
+      ],
+      [
+        "r11_2",
+        "r12_3",
+        "r11_3"
+      ],
+      [
+        "r11_3",
+        "r12_3",
+        "r12_0"
+      ],
+      [
+        "r11_3",
+        "r12_0",
+        "r11_0"
+      ],
+      [
+        "r12_0",
+        "r13_0",
+        "r13_1"
+      ],
+      [
+        "r12_0",
+        "r13_1",
+        "r12_1"
+      ],
+      [
+        "r12_1",
+        "r13_1",
+        "r13_2"
+      ],
+      [
+        "r12_1",
+        "r13_2",
+        "r12_2"
+      ],
+      [
+        "r12_2",
+        "r13_2",
+        "r13_3"
+      ],
+      [
+        "r12_2",
+        "r13_3",
+        "r12_3"
+      ],
+      [
+        "r12_3",
+        "r13_3",
+        "r13_0"
+      ],
+      [
+        "r12_3",
+        "r13_0",
+        "r12_0"
+      ],
+      [
+        "r13_0",
+        "r14_0",
+        "r14_1"
+      ],
+      [
+        "r13_0",
+        "r14_1",
+        "r13_1"
+      ],
+      [
+        "r13_1",
+        "r14_1",
+        "r14_2"
+      ],
+      [
+        "r13_1",
+        "r14_2",
+        "r13_2"
+      ],
+      [
+        "r13_2",
+        "r14_2",
+        "r14_3"
+      ],
+      [
+        "r13_2",
+        "r14_3",
+        "r13_3"
+      ],
+      [
+        "r13_3",
+        "r14_3",
+        "r14_0"
+      ],
+      [
+        "r13_3",
+        "r14_0",
+        "r13_0"
+      ],
+      [
+        "r14_0",
+        "r15_0",
+        "r15_1"
+      ],
+      [
+        "r14_0",
+        "r15_1",
+        "r14_1"
+      ],
+      [
+        "r14_1",
+        "r15_1",
+        "r15_2"
+      ],
+      [
+        "r14_1",
+        "r15_2",
+        "r14_2"
+      ],
+      [
+        "r14_2",
+        "r15_2",
+        "r15_3"
+      ],
+      [
+        "r14_2",
+        "r15_3",
+        "r14_3"
+      ],
+      [
+        "r14_3",
+        "r15_3",
+        "r15_0"
+      ],
+      [
+        "r14_3",
+        "r15_0",
+        "r14_0"
+      ],
+      [
+        "r15_0",
+        "r16_0",
+        "r16_1"
+      ],
+      [
+        "r15_0",
+        "r16_1",
+        "r15_1"
+      ],
+      [
+        "r15_1",
+        "r16_1",
+        "r16_2"
+      ],
+      [
+        "r15_1",
+        "r16_2",
+        "r15_2"
+      ],
+      [
+        "r15_2",
+        "r16_2",
+        "r16_3"
+      ],
+      [
+        "r15_2",
+        "r16_3",
+        "r15_3"
+      ],
+      [
+        "r15_3",
+        "r16_3",
+        "r16_0"
+      ],
+      [
+        "r15_3",
+        "r16_0",
+        "r15_0"
+      ],
+      [
+        "r0_0",
+        "r0_1",
+        "r0_2"
+      ],
+      [
+        "r0_0",
+        "r0_2",
+        "r0_3"
+      ],
+      [
+        "r16_0",
+        "r16_1",
+        "r16_2"
+      ],
+      [
+        "r16_0",
+        "r16_2",
+        "r16_3"
+      ],
+      [
+        "post0b0",
+        "post0w0",
+        "post0w1"
+      ],
+      [
+        "post0b0",
+        "post0w1",
+        "post0b1"
+      ],
+      [
+        "post0b1",
+        "post0w1",
+        "post0w2"
+      ],
+      [
+        "post0b1",
+        "post0w2",
+        "post0b2"
+      ],
+      [
+        "post0b2",
+        "post0w2",
+        "post0w3"
+      ],
+      [
+        "post0b2",
+        "post0w3",
+        "post0b3"
+      ],
+      [
+        "post0b3",
+        "post0w3",
+        "post0w0"
+      ],
+      [
+        "post0b3",
+        "post0w0",
+        "post0b0"
+      ],
+      [
+        "post0w0",
+        "post0t0",
+        "post0t1"
+      ],
+      [
+        "post0w0",
+        "post0t1",
+        "post0w1"
+      ],
+      [
+        "post0w1",
+        "post0t1",
+        "post0t2"
+      ],
+      [
+        "post0w1",
+        "post0t2",
+        "post0w2"
+      ],
+      [
+        "post0w2",
+        "post0t2",
+        "post0t3"
+      ],
+      [
+        "post0w2",
+        "post0t3",
+        "post0w3"
+      ],
+      [
+        "post0w3",
+        "post0t3",
+        "post0t0"
+      ],
+      [
+        "post0w3",
+        "post0t0",
+        "post0w0"
+      ],
+      [
+        "post1b0",
+        "post1w0",
+        "post1w1"
+      ],
+      [
+        "post1b0",
+        "post1w1",
+        "post1b1"
+      ],
+      [
+        "post1b1",
+        "post1w1",
+        "post1w2"
+      ],
+      [
+        "post1b1",
+        "post1w2",
+        "post1b2"
+      ],
+      [
+        "post1b2",
+        "post1w2",
+        "post1w3"
+      ],
+      [
+        "post1b2",
+        "post1w3",
+        "post1b3"
+      ],
+      [
+        "post1b3",
+        "post1w3",
+        "post1w0"
+      ],
+      [
+        "post1b3",
+        "post1w0",
+        "post1b0"
+      ],
+      [
+        "post1w0",
+        "post1t0",
+        "post1t1"
+      ],
+      [
+        "post1w0",
+        "post1t1",
+        "post1w1"
+      ],
+      [
+        "post1w1",
+        "post1t1",
+        "post1t2"
+      ],
+      [
+        "post1w1",
+        "post1t2",
+        "post1w2"
+      ],
+      [
+        "post1w2",
+        "post1t2",
+        "post1t3"
+      ],
+      [
+        "post1w2",
+        "post1t3",
+        "post1w3"
+      ],
+      [
+        "post1w3",
+        "post1t3",
+        "post1t0"
+      ],
+      [
+        "post1w3",
+        "post1t0",
+        "post1w0"
+      ],
+      [
+        "post2b0",
+        "post2w0",
+        "post2w1"
+      ],
+      [
+        "post2b0",
+        "post2w1",
+        "post2b1"
+      ],
+      [
+        "post2b1",
+        "post2w1",
+        "post2w2"
+      ],
+      [
+        "post2b1",
+        "post2w2",
+        "post2b2"
+      ],
+      [
+        "post2b2",
+        "post2w2",
+        "post2w3"
+      ],
+      [
+        "post2b2",
+        "post2w3",
+        "post2b3"
+      ],
+      [
+        "post2b3",
+        "post2w3",
+        "post2w0"
+      ],
+      [
+        "post2b3",
+        "post2w0",
+        "post2b0"
+      ],
+      [
+        "post2w0",
+        "post2t0",
+        "post2t1"
+      ],
+      [
+        "post2w0",
+        "post2t1",
+        "post2w1"
+      ],
+      [
+        "post2w1",
+        "post2t1",
+        "post2t2"
+      ],
+      [
+        "post2w1",
+        "post2t2",
+        "post2w2"
+      ],
+      [
+        "post2w2",
+        "post2t2",
+        "post2t3"
+      ],
+      [
+        "post2w2",
+        "post2t3",
+        "post2w3"
+      ],
+      [
+        "post2w3",
+        "post2t3",
+        "post2t0"
+      ],
+      [
+        "post2w3",
+        "post2t0",
+        "post2w0"
+      ],
+      [
+        "post3b0",
+        "post3w0",
+        "post3w1"
+      ],
+      [
+        "post3b0",
+        "post3w1",
+        "post3b1"
+      ],
+      [
+        "post3b1",
+        "post3w1",
+        "post3w2"
+      ],
+      [
+        "post3b1",
+        "post3w2",
+        "post3b2"
+      ],
+      [
+        "post3b2",
+        "post3w2",
+        "post3w3"
+      ],
+      [
+        "post3b2",
+        "post3w3",
+        "post3b3"
+      ],
+      [
+        "post3b3",
+        "post3w3",
+        "post3w0"
+      ],
+      [
+        "post3b3",
+        "post3w0",
+        "post3b0"
+      ],
+      [
+        "post3w0",
+        "post3t0",
+        "post3t1"
+      ],
+      [
+        "post3w0",
+        "post3t1",
+        "post3w1"
+      ],
+      [
+        "post3w1",
+        "post3t1",
+        "post3t2"
+      ],
+      [
+        "post3w1",
+        "post3t2",
+        "post3w2"
+      ],
+      [
+        "post3w2",
+        "post3t2",
+        "post3t3"
+      ],
+      [
+        "post3w2",
+        "post3t3",
+        "post3w3"
+      ],
+      [
+        "post3w3",
+        "post3t3",
+        "post3t0"
+      ],
+      [
+        "post3w3",
+        "post3t0",
+        "post3w0"
+      ],
+      [
+        "post4b0",
+        "post4w0",
+        "post4w1"
+      ],
+      [
+        "post4b0",
+        "post4w1",
+        "post4b1"
+      ],
+      [
+        "post4b1",
+        "post4w1",
+        "post4w2"
+      ],
+      [
+        "post4b1",
+        "post4w2",
+        "post4b2"
+      ],
+      [
+        "post4b2",
+        "post4w2",
+        "post4w3"
+      ],
+      [
+        "post4b2",
+        "post4w3",
+        "post4b3"
+      ],
+      [
+        "post4b3",
+        "post4w3",
+        "post4w0"
+      ],
+      [
+        "post4b3",
+        "post4w0",
+        "post4b0"
+      ],
+      [
+        "post4w0",
+        "post4t0",
+        "post4t1"
+      ],
+      [
+        "post4w0",
+        "post4t1",
+        "post4w1"
+      ],
+      [
+        "post4w1",
+        "post4t1",
+        "post4t2"
+      ],
+      [
+        "post4w1",
+        "post4t2",
+        "post4w2"
+      ],
+      [
+        "post4w2",
+        "post4t2",
+        "post4t3"
+      ],
+      [
+        "post4w2",
+        "post4t3",
+        "post4w3"
+      ],
+      [
+        "post4w3",
+        "post4t3",
+        "post4t0"
+      ],
+      [
+        "post4w3",
+        "post4t0",
+        "post4w0"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "ng_rail",
+        [
+          "rail"
+        ]
+      ],
+      [
+        "ng_post0",
+        [
+          "post0"
+        ]
+      ],
+      [
+        "ng_mark0",
+        [
+          "rail"
+        ]
+      ],
+      [
+        "ng_post1",
+        [
+          "post1"
+        ]
+      ],
+      [
+        "ng_post2",
+        [
+          "post2"
+        ]
+      ],
+      [
+        "ng_mark2",
+        [
+          "rail"
+        ]
+      ],
+      [
+        "ng_post3",
+        [
+          "post3"
+        ]
+      ],
+      [
+        "ng_post4",
+        [
+          "post4"
+        ]
+      ],
+      [
+        "ng_mark4",
+        [
+          "rail"
+        ]
+      ]
+    ]
+  }
+}

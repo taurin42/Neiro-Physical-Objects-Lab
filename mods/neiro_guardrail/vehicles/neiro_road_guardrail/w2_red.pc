@@ -1,0 +1,7 @@
+{
+  "format": 2,
+  "model": "neiro_road_guardrail",
+  "parts": {
+    "ng_road_shape": "ng_road_w2_red"
+  }
+}

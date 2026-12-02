@@ -1,0 +1,59 @@
+{
+  "ng_guard_galvanized": {
+    "name": "ng_guard_galvanized",
+    "mapTo": "ng_guard_galvanized",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.63,
+          0.66,
+          0.68,
+          1
+        ],
+        "metallicFactor": 0.72,
+        "roughnessFactor": 0.48
+      }
+    ]
+  },
+  "ng_guard_post": {
+    "name": "ng_guard_post",
+    "mapTo": "ng_guard_post",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.34,
+          0.38,
+          0.4,
+          1
+        ],
+        "metallicFactor": 0.72,
+        "roughnessFactor": 0.48
+      }
+    ]
+  },
+  "ng_guard_reflector": {
+    "name": "ng_guard_reflector",
+    "mapTo": "ng_guard_reflector",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          0.51,
+          0.075,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.3
+      }
+    ]
+  }
+}
