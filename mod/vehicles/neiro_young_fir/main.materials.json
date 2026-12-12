@@ -1,0 +1,88 @@
+{
+  "neiro_young_fir_pine_bark": {
+    "name": "neiro_young_fir_pine_bark",
+    "mapTo": "neiro_young_fir_pine_bark",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "alphaTest": false,
+    "alphaRef": 75,
+    "Stages": [
+      {
+        "baseColorMap": "/assets/materials/tree/fir/t_fir_bark/t_fir_bark_b.color.dds",
+        "normalMap": "/assets/materials/tree/fir/t_fir_bark/t_fir_bark_nm.normal.dds",
+        "roughnessMap": "/assets/materials/tree/fir/t_fir_bark/t_fir_bark_r.data.dds"
+      }
+    ]
+  },
+  "neiro_young_fir_pine_wood": {
+    "name": "neiro_young_fir_pine_wood",
+    "mapTo": "neiro_young_fir_pine_wood",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "alphaTest": false,
+    "alphaRef": 75,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.52,
+          0.32,
+          1
+        ]
+      }
+    ]
+  },
+  "neiro_young_fir_pine_deep": {
+    "name": "neiro_young_fir_pine_deep",
+    "mapTo": "neiro_young_fir_pine_deep",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "alphaTest": true,
+    "alphaRef": 75,
+    "Stages": [
+      {
+        "baseColorMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_b.color.dds",
+        "normalMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_nm.normal.dds",
+        "roughnessMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_r.data.dds",
+        "opacityMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_o.data.dds"
+      }
+    ]
+  },
+  "neiro_young_fir_pine_green": {
+    "name": "neiro_young_fir_pine_green",
+    "mapTo": "neiro_young_fir_pine_green",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "alphaTest": true,
+    "alphaRef": 75,
+    "Stages": [
+      {
+        "baseColorMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_b.color.dds",
+        "normalMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_nm.normal.dds",
+        "roughnessMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_r.data.dds",
+        "opacityMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_o.data.dds"
+      }
+    ]
+  },
+  "neiro_young_fir_pine_tips": {
+    "name": "neiro_young_fir_pine_tips",
+    "mapTo": "neiro_young_fir_pine_tips",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "alphaTest": true,
+    "alphaRef": 75,
+    "Stages": [
+      {
+        "baseColorMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_b.color.dds",
+        "normalMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_nm.normal.dds",
+        "roughnessMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_r.data.dds",
+        "opacityMap": "/assets/materials/tree/fir/t_fir_leaves/t_fir_leaves_o.data.dds"
+      }
+    ]
+  }
+}

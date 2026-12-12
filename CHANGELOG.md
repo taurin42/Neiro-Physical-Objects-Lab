@@ -1,14 +1,19 @@
 # Changelog
 
-## 0.1.0-beta.2
+## 0.2.1 beta
 
-- Select breakable objects in a short sweep that follows the car's actual motion. Parked cars leave nearby objects static.
-- Query nearby objects through BeamNG's spatial indices and keep physics props active briefly after a near miss to avoid repeated swaps.
-- Share the frame budget and batch collision updates between trees and guardrails. Distant restorations can join the next rebuild.
-- The adaptive setting controls the active-object limit when frame time rises. The new selection runs with either setting.
+- Reinforced supported guardrails so they bend while their beams stay connected. Spring supports help distribute the load and reduced friction helps vehicles slide along the railing.
+- Expanded tree coverage, including individual trunks in recognized East Coast fir, beech, oak, and aspen groups.
+- Improved activation priority for imminent hits and added reserve models for tree clusters.
+
+## 0.2 beta
+
+- Combined breakable trees and deformable guardrails into a single experimental mod.
+- Added map-wide discovery of supported objects and prepared reusable physics models at map load.
+- Added separate strength and weight controls for trees and guardrails and exposed runtime diagnostics.
 
 ## 0.1.0-beta.1
 
 - First packaged beta of Breakable Trees and Deformable Guardrails.
 - Shared in-game settings page for both mods under Gameplay.
-- Includes the changes that reduce work when nearby objects gain physics or return to their static forms while driving. Frame-time improvements have yet to be verified in a controlled in-game comparison.
+- Reduced the work done as nearby objects gained physics or returned to their static forms.

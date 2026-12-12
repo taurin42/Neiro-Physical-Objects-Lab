@@ -1,0 +1,5 @@
+{
+  "format": 2,
+  "model": "neiro_leaf_bush",
+  "parts": {}
+}

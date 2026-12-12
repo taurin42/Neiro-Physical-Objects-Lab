@@ -1,0 +1,154 @@
+{
+  "ng_road_steel": {
+    "name": "ng_road_steel",
+    "mapTo": "ng_road_steel",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.57,
+          0.6,
+          0.61,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_zinc": {
+    "name": "ng_road_zinc",
+    "mapTo": "ng_road_zinc",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.43,
+          0.46,
+          0.47,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_bolt": {
+    "name": "ng_road_bolt",
+    "mapTo": "ng_road_bolt",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.32,
+          0.34,
+          0.35,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_red": {
+    "name": "ng_road_red",
+    "mapTo": "ng_road_red",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.055,
+          0.036,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_blue": {
+    "name": "ng_road_blue",
+    "mapTo": "ng_road_blue",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.04,
+          0.17,
+          0.52,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_white": {
+    "name": "ng_road_white",
+    "mapTo": "ng_road_white",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.88,
+          0.86,
+          0.8,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_reflector": {
+    "name": "ng_road_reflector",
+    "mapTo": "ng_road_reflector",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.71,
+          0.1,
+          0.04,
+          1
+        ],
+        "metallicFactor": 0.59,
+        "roughnessFactor": 0.43
+      }
+    ]
+  },
+  "ng_road_concrete": {
+    "name": "ng_road_concrete",
+    "mapTo": "ng_road_concrete",
+    "class": "Material",
+    "version": 1.5,
+    "doubleSided": true,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.49,
+          0.47,
+          0.43,
+          1
+        ],
+        "metallicFactor": 0.03,
+        "roughnessFactor": 0.84
+      }
+    ]
+  }
+}

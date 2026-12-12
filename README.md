@@ -1,32 +1,40 @@
-[README.md](https://github.com/user-attachments/files/35746001/README.md)
 # Neiro Physical Objects Lab
 
-[Читать по-русски](docs/README.ru.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · [GitHub Releases](../../releases)
 
-An experimental BeamNG.drive project for exploring when static roadside objects should gain physics. Fork it, try a different selection or collision-update strategy, and compare what happens on the same road. The tree and guardrail packages are runnable examples of the same approach.
+An experimental BeamNG.drive mod by **Neiro**. Supported trees can break on impact. Supported guardrails are designed to bend and redirect the car while their beams stay connected. One mod ZIP contains both features.
 
-The current implementation checks a short path along the car’s velocity. When a supported object is likely to be hit, the project swaps in a physics prop. Intact props can be reused after the car passes. Damaged props have separate cleanup rules.
+## Install
 
-## Build and try it
+1. Download `neiro_lab_021.zip` from [Releases](../../releases).
+2. Disable previous Neiro tree and guardrail mods, Lab 0.2, and the West Coast prototypes in Mod Manager.
+3. Open the user folder from the BeamNG.drive launcher. Place the ZIP in its `mods` folder and leave it packed.
+4. Enable the mod and load a map in Freeroam.
+5. To adjust it, open **Options → Gameplay → Физические объекты** (Physical Objects). Save your settings and reload the map. The settings panel uses Russian labels.
 
-1. From the repository root, run `pwsh -NoProfile -File ./build.ps1` with PowerShell 7 or later. No game installation is needed for packaging.
-2. Copy one or both ZIPs from `dist/` to the `mods` folder in your BeamNG.drive user folder. Keep the ZIPs packed and replace earlier copies with the same names.
-3. Start Freeroam. Both packages register panels under **Options → Gameplay → Физические объекты**. The settings labels are in Russian.
+## What the mod does
 
-The current target is BeamNG.drive **0.40.6.0**. Coverage depends on the map’s model names, object types and scales. The current strategy still uses an engine-wide static collision rebuild, which can cause a visible frame-time spike on large maps.
+- Scans the map for supported trees and guardrails. Recognized East Coast tree clusters can activate individual trunks.
+- Prepares a limited set of physics objects when the map loads and activates them near likely impacts.
+- Provides separate strength and weight sliders for trees and guardrails. Strength ranges from 25% to 200% and weight from 75% to 200%. All four sliders default to 100%.
+- Shows the active physics objects, long frames, and collision rebuilds in its diagnostics panel.
 
-## Where to start
+## Beta limitations
 
-| If you want to change… | Start here |
-| --- | --- |
-| Which trees or shrubs are eligible | [`neiroPines.lua`](mods/neiro_breakable_pine/lua/ge/extensions/neiroPines.lua) |
-| Which rail shapes can be replaced | [`ngRoadGuardrails.lua`](mods/neiro_guardrail/lua/ge/extensions/ngRoadGuardrails.lua) |
-| When an object is likely to be hit | [`impactPath.lua`](mods/neiro_breakable_pine/lua/common/neiro/impactPath.lua) |
-| How swaps and static collision rebuilds are scheduled | [`objectStreaming.lua`](mods/neiro_breakable_pine/lua/common/neiro/objectStreaming.lua) |
-| How props bend or break | [Model generators](tools/README.md) and `.jbeam` files under each package’s `vehicles/` |
+Designed for Freeroam. Coverage depends on the map assets. Unsupported tree groups, distant scenery, and some custom objects keep their original behavior. Separate guardrail panels do not connect to one another. Dense traffic, teleporting, and low frame rates can lead to missed activations. Avoid saving a map in World Editor while the mod is enabled.
 
-Both packages ship copies of the shared Lua files so either package can run alone. Edit both copies together. The build checks that they match.
+For bug reports, include the BeamNG.drive version, map, exact location, and the diagnostics panel if available.
 
-## License
+## Build from source
 
-Original project material is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for game assets and runtime dependencies.
+From the repository root, run PowerShell 7 or later.
+
+```powershell
+pwsh -NoProfile -File ./build.ps1
+```
+
+The installable archive is written to `dist/neiro_lab_021.zip`. Run `node verify.cjs` from the repository root to check physics configurations and slider wiring.
+
+## Credits and license
+
+Mod by **Neiro**. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Some materials use textures from the installed game.
