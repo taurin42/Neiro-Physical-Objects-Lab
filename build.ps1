@@ -1,17 +1,11 @@
 #requires -Version 7.0
-$ErrorActionPreference = 'Stop'
-
-$source = Join-Path $PSScriptRoot 'mod'
-$dist = Join-Path $PSScriptRoot 'dist'
-$archive = Join-Path $dist 'neiro_lab_021.zip'
-$temporaryArchive = Join-Path $dist "neiro_lab_021.$([guid]::NewGuid()).tmp"
-
-New-Item -ItemType Directory -Force -Path $dist | Out-Null
-try {
-    [IO.Compression.ZipFile]::CreateFromDirectory($source, $temporaryArchive)
-    [IO.File]::Move($temporaryArchive, $archive, $true)
-} finally {
-    [IO.File]::Delete($temporaryArchive)
+$ErrorActionPreference='Stop'
+function New-LabArchive($Dir,$Zip) {
+  $temp="$Zip.$([guid]::NewGuid()).tmp"
+  [IO.Compression.ZipFile]::CreateFromDirectory("$PSScriptRoot/$Dir",$temp)
+  [IO.File]::Move($temp,$Zip,$true)
 }
-
-Get-FileHash -LiteralPath $archive -Algorithm SHA256
+$out="$PSScriptRoot/dist/neiro_lab_0.2.0.6.zip"
+New-Item -ItemType Directory -Force "$PSScriptRoot/dist" | Out-Null
+New-LabArchive mod $out
+Get-FileHash $out | Select-Object -ExpandProperty Hash

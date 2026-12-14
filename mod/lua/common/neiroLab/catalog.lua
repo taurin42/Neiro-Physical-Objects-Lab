@@ -109,18 +109,121 @@ end
 
 -- Reserve compatible shapes first, then distribute spares by observed frequency.
 -- A crowded stack of painted W-beams can borrow a plain W-beam of the same size class.
-function M.plan(hist,settings)
+local densityRadius, densityHeight, resetSpare = 18, 4, 2
+local bushCapacity, postCapacity, beamCapacity, railSpares = 12, 12, 22, 21
+
+local function densityCell(x,y)
+  return x..":"..y
+end
+
+local function nearbyPeak(cells,limit)
+  local peak=0
+  for _,cell in pairs(cells) do
+    local neighbors={}
+    for x=cell.x-1,cell.x+1 do
+      for y=cell.y-1,cell.y+1 do
+        local other=cells[densityCell(x,y)]
+        if other then neighbors[#neighbors+1]=other.points end
+      end
+    end
+    for _,p in ipairs(cell.points) do
+      local count=0
+      for _,points in ipairs(neighbors) do
+        for _,q in ipairs(points) do
+          local dx,dy=p.x-q.x,p.y-q.y
+          if math.abs(p.z-q.z)<=densityHeight and dx*dx+dy*dy<=densityRadius*densityRadius then
+            count=count+1
+            if count>=limit then return count end
+          end
+        end
+      end
+      peak=math.max(peak,count)
+    end
+  end
+  return peak
+end
+
+local function extendDensePools(specs,accepted,entries)
+  local pools,diagnostics={},{}
+  if not entries then return diagnostics end
+  for _,spec in ipairs(specs) do
+    local cap=spec.family=="w" and beamCapacity or
+      (spec.family=="italy_common" or spec.family=="italy") and 13 or
+      separatePosts[spec.key] and postCapacity or spec.key=="bush" and bushCapacity
+    if cap then
+      local pool=pools[spec.family]
+      if not pool then
+        pool={cap=cap,count=0,total=0,cells={},specs={}}
+        pools[spec.family]=pool
+      end
+      pool.count=pool.count+spec.count
+      pool.total=pool.total+spec.total
+      pool.specs[#pool.specs+1]=spec
+    end
+  end
+  for _,entry in ipairs(entries) do
+    local spec=accepted[entry.key]
+    local pool=spec and pools[spec.family]
+    if pool and pool.count<math.min(pool.total,pool.cap) then
+      local p=entry.position
+      local x,y=math.floor(p.x/densityRadius),math.floor(p.y/densityRadius)
+      local key=densityCell(x,y)
+      local cell=pool.cells[key]
+      if not cell then
+        cell={x=x,y=y,points={}}
+        pool.cells[key]=cell
+      end
+      cell.points[#cell.points+1]={x=p.x,y=p.y,z=p.z}
+    end
+  end
+  for family,pool in pairs(pools) do
+    local peak=nearbyPeak(pool.cells,pool.cap-resetSpare)
+    local target=peak>=2 and math.min(pool.total,peak+resetSpare) or pool.count
+    pool.missing=math.max(0,target-pool.count)
+    diagnostics[family]={nearby=peak,added=0}
+    if family=="bush" then
+      pool.specs[1].count=pool.specs[1].count+pool.missing
+      diagnostics[family].added=pool.missing
+    end
+  end
+  -- Bound the extra rail models across maps with several dense, incompatible families.
+  for i=1,railSpares do
+    local chosen
+    for family,pool in pairs(pools) do
+      if family~="bush" and pool.missing>0 and
+        (not chosen or pool.missing>pools[chosen].missing or pool.missing==pools[chosen].missing and family<chosen) then
+        chosen=family
+      end
+    end
+    if not chosen then break end
+    local pool=pools[chosen]
+    local best,bid=nil,-1
+    for _,spec in ipairs(pool.specs) do
+      local weight=math.sqrt(spec.total)/(spec.count+1)
+      if spec.count<spec.total and weight>bid then best,bid=spec,weight end
+    end
+    best.count=best.count+1
+    pool.missing=pool.missing-1
+    diagnostics[chosen].added=diagnostics[chosen].added+1
+  end
+  return diagnostics
+end
+
+function M.plan(hist,settings,entries)
   local specs,accepted={},{}
   for _,kind in ipairs({"tree","rail"}) do
     local list={}
+    local bush
     for key,count in pairs(hist[kind]) do
       local family=key
       if kind=="tree" and key~="bush" then family="trunk"
       elseif key:match("^w[12]") then family="w"
       elseif key=="italy_concrete" then family="italy" end
-      table.insert(list,{kind=kind,key=key,family=family,total=count,count=0,
+      local spec={kind=kind,key=key,family=family,total=count,count=0,
         model=trees[key] or "neiro_road_guardrail",
-        config=(trees[key] or key=="w1") and "standard" or key})
+        config=(trees[key] or key=="w1") and "standard" or key}
+      list[#list+1]=spec
+      if key=="bush" then bush=spec end
     end
     table.sort(list,function(a,b)
       if a.total==b.total then return a.key<b.key end
@@ -142,7 +245,15 @@ function M.plan(hist,settings)
       end
       best.count=best.count+1
     end
+    -- Bushes cannot borrow trunk models. Top up their pool without taking slots from trees.
+    if bush then
+      if bush.count==0 then
+        specs[#specs+1]=bush
+        accepted[bush.key]=bush
+      end
+      bush.count=math.max(bush.count,math.min(4,bush.total))
+    end
   end
-  return specs,accepted
+  return specs,accepted,extendDensePools(specs,accepted,entries)
 end
 return M

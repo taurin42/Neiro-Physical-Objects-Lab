@@ -1,9 +1,9 @@
 <template>
   <div class="lab">
-    <div class="heading"><h2>Neiro Physical Objects Lab</h2><strong>0.2.1 β</strong></div>
+    <div class="heading"><h2>Neiro Physical Objects Lab</h2><strong>0.2.0.6 β</strong></div>
     <p v-if="!draft">{{ message || "Загрузка…" }}</p>
     <template v-else>
-      <p>100% — исходные параметры модели. У деревьев прочность влияет на изгиб и разрыв. У отбойников регулирует порог деформации, крепления остаются целыми. Вес меняет массу деталей.</p>
+      <p>100% — исходные параметры модели. У деревьев прочность влияет на изгиб и разрыв. У отбойников прочность задаёт порог смятия и разрыва ленты. Крепления остаются целыми. Вес меняет массу деталей.</p>
       <section v-for="group in groups" :key="group.key">
         <h3>{{ group.label }}</h3>
         <BngSwitch v-for="entry in group.toggles" :key="entry[0]" v-model="draft[entry[0]]" :disabled="saving">{{ entry[1] }}</BngSwitch>
@@ -12,6 +12,7 @@
           <BngSlider v-model="draft[item[0]]" :min="item[2]" :max="item[3]" :step="item[4]" :disabled="saving" />
         </div>
       </section>
+      <p>На плотных участках мод использует дополнительные модели сверх базового запаса. Их количество рассчитывается при загрузке карты.</p>
       <details>
         <summary>Имена дополнительных моделей</summary>
         <p>Через запятую. Указывай только одиночные деревья и двухметровые секции.</p>
@@ -25,7 +26,7 @@
       <p class="notice" role="status">{{ message || "Новые значения вступят в силу при следующей загрузке карты." }}</p>
       <section v-if="report">
         <h3>Диагностика • {{ modes[report.mode] || report.mode }}</h3>
-        <p v-if="report.mode === 'fallback'" class="notice">Возвращены штатные столкновения. При нехватке моделей увеличь лимит и перезагрузи карту.</p>
+        <p v-if="report.mode === 'fallback'" class="notice">На всей карте восстановлены штатные столкновения. Проверь причину ниже.</p>
         <p v-if="report.mode === 'conflict'">Отключи предыдущие моды Neiro и перезапусти игру.</p>
         <p v-if="report.stats.reason">{{ report.stats.reason }}</p>
         <template v-if="report.mode === 'ready'">
@@ -44,10 +45,10 @@ import { BngButton, BngInput, BngSlider, BngSwitch } from "@/common/components/b
 
 const groups = [
   { key:"tree", label:"Деревья", toggles:[["trees","Ломаемые деревья"],["bushes","Кусты со столкновениями"]],
-    controls:[["treeStrength","Прочность",25,200,5,"%"],["treeMass","Вес",75,200,5,"%"],["maxTrees","Физических моделей",4,16,1,""]] },
+    controls:[["treeStrength","Прочность",25,200,5,"%"],["treeMass","Вес",75,200,5,"%"],["maxTrees","Базовый запас моделей",4,16,1,""]] },
   { key:"rail", label:"Отбойники", toggles:[["rails","Деформируемые отбойники"],["posts","Отдельные стойки"]],
-    controls:[["railStrength","Прочность",25,200,5,"%"],["railMass","Вес",75,200,5,"%"],["maxSections","Физических моделей",8,32,1,""]] },
-  { key:"common", label:"Подготовка столкновений", toggles:[["adaptive","Сокращать прогноз при низком FPS"]],
+    controls:[["railStrength","Прочность",25,200,5,"%"],["railMass","Вес",75,200,5,"%"],["maxSections","Базовый запас моделей",8,32,1,""]] },
+  { key:"common", label:"Подготовка столкновений", toggles:[["adaptive","Распределять нагрузку по кадрам и сокращать прогноз при низком FPS"]],
     controls:[["radius","Предел дальности прогноза",40,155,5," м"]] }
 ]
 const modes = {idle:"Карта не загружена", prepared:"Подготовка", ready:"Работает", empty:"Нет подходящих объектов", off:"Отключено", conflict:"Конфликт модов", fallback:"Штатная физика"}
@@ -61,7 +62,10 @@ const rows=computed(()=>{
     ["Стволов в группах",s.clusterTrunks],["Резерв деревьев",s.reserve || 0],["Дополнительных одиночных деревьев",s.extraSingles],["Активно / подготовлено моделей",[s.active,s.poolSize].join(" / ")],
     ["Активаций / повреждений",[s.activations,s.hits].join(" / ")],
     ["Замен сходной моделью",s.borrowed],["Пересборок столкновений",s.rebuilds],
-    ["Подготовка карты",ms(s.inventoryMs+s.preloadMs+s.prepareMs+s.rebuildMs)],
+    ["Активаций за кадр, максимум",s.maxFrameActivations || 0],["Отложено из-за нагрузки",s.budgetDeferred || 0],
+    ["Случаев нехватки моделей",s.urgentMisses || 0],["Объектов со штатной физикой после нехватки",s.localStock || 0],
+    ["Самая долгая аварийная пересборка",ms(s.maxRecoveryMs)],
+    ["Подготовка карты",ms(s.inventoryMs+(s.planMs || 0)+s.preloadMs+s.prepareMs+s.rebuildMs)],
     ["Самая долгая активация",ms(s.maxSwitchMs)],["Максимум Lua за кадр",ms(s.maxLuaMs)],
     ["Кадры дольше 50 мс / всего",[s.slowFrames,s.frames].join(" / ")]
   ]

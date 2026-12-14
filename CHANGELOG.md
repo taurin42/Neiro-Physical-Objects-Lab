@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0.6 Beta
+
+- Supported W-beam and Italy rail sections can tear and open a gap after a hard impact into the face of the rail. The mounts stay attached. Terminal sections deform.
+- On supported Italy rail sections the car contacts the rail surface, reducing snags at the posts during glancing hits.
+- The mod reserves more reusable guardrail models in dense areas and can restore nearby stock collisions if it runs short.
+
 ## 0.2.1 beta
 
 - Reinforced supported guardrails so they bend while their beams stay connected. Spring supports help distribute the load and reduced friction helps vehicles slide along the railing.
