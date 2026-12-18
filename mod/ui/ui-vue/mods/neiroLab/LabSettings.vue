@@ -1,9 +1,9 @@
 <template>
   <div class="lab">
-    <div class="heading"><h2>Neiro Physical Objects Lab</h2><strong>0.2.0.6 β</strong></div>
+    <div class="heading"><h2>Physical Objects Lab</h2><strong>0.2.0.10 β</strong></div>
     <p v-if="!draft">{{ message || "Загрузка…" }}</p>
     <template v-else>
-      <p>100% — исходные параметры модели. У деревьев прочность влияет на изгиб и разрыв. У отбойников прочность задаёт порог смятия и разрыва ленты. Крепления остаются целыми. Вес меняет массу деталей.</p>
+      <p>100% — исходные параметры модели. У деревьев прочность влияет на изгиб и разрыв. У отбойников прочность задаёт порог смятия и разрыва ленты. Крепления остаются целыми. У столбов прочность влияет на изгиб, отрыв фонаря или перелом деревянной опоры. Вес меняет массу деталей.</p>
       <section v-for="group in groups" :key="group.key">
         <h3>{{ group.label }}</h3>
         <BngSwitch v-for="entry in group.toggles" :key="entry[0]" v-model="draft[entry[0]]" :disabled="saving">{{ entry[1] }}</BngSwitch>
@@ -48,6 +48,8 @@ const groups = [
     controls:[["treeStrength","Прочность",25,200,5,"%"],["treeMass","Вес",75,200,5,"%"],["maxTrees","Базовый запас моделей",4,16,1,""]] },
   { key:"rail", label:"Отбойники", toggles:[["rails","Деформируемые отбойники"],["posts","Отдельные стойки"]],
     controls:[["railStrength","Прочность",25,200,5,"%"],["railMass","Вес",75,200,5,"%"],["maxSections","Базовый запас моделей",8,32,1,""]] },
+  { key:"pole", label:"Столбы", toggles:[["poles","Фонари и электрические столбы"]],
+    controls:[["poleStrength","Прочность",25,200,5,"%"],["poleMass","Вес",75,200,5,"%"]] },
   { key:"common", label:"Подготовка столкновений", toggles:[["adaptive","Распределять нагрузку по кадрам и сокращать прогноз при низком FPS"]],
     controls:[["radius","Предел дальности прогноза",40,155,5," м"]] }
 ]
@@ -58,8 +60,10 @@ const ms=x=>Number(x || 0).toFixed(2)+" мс"
 const rows=computed(()=>{
   const s=report.value.stats
   return [
-    ["Деревья / отбойники",[s.tree,s.rail].join(" / ")],
+    ["Деревья / отбойники / столбы",[s.tree,s.rail,s.pole].join(" / ")],
     ["Стволов в группах",s.clusterTrunks],["Резерв деревьев",s.reserve || 0],["Дополнительных одиночных деревьев",s.extraSingles],["Активно / подготовлено моделей",[s.active,s.poolSize].join(" / ")],
+    ["Стыковок ленты / разрывов ленты",[s.joined || 0,s.tears || 0].join(" / ")],
+    ["Деревьев с измеренным диаметром",s.measuredTrees || 0],
     ["Активаций / повреждений",[s.activations,s.hits].join(" / ")],
     ["Замен сходной моделью",s.borrowed],["Пересборок столкновений",s.rebuilds],
     ["Активаций за кадр, максимум",s.maxFrameActivations || 0],["Отложено из-за нагрузки",s.budgetDeferred || 0],

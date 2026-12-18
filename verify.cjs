@@ -1,6 +1,98 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const root='mod/vehicles/'
 let configs=0,vars=0,points=0,limits=0
+
+function verifyPole(dir, part) {
+ const nodes=new Map(part.nodes.slice(1).map(row=>[row[0], row]))
+ const anchored=new Set([...nodes].filter(([,row])=>row[4].fixed).map(([id])=>id))
+ for(const anchor of ['anchor','anchorLeft','anchorBack','anchorUp']){
+  assert(anchored.has(anchor) && !nodes.get(anchor)[4].collision,anchor)
+ }
+ const edges=part.beams.slice(1)
+ const faces=part.triangles.slice(1)
+ const flex=part.flexbodies.slice(1)
+ const expectedBreak={neiro_sidewalk:'pole_breakaway',neiro_eca_utility:'pole_fracture',neiro_wood8:'pole_fracture'}[flex[0][0]]
+ const mesh=fs.readFileSync(dir+'poles.dae','utf8')
+ const yields=edges.filter(([, ,options])=>options.beamDeform!=='FLT_MAX')
+ const breaks=edges.filter(([, ,options])=>options.beamStrength!=='FLT_MAX')
+ function connected(start, beams) {
+  const found=new Set(start)
+  for(let previous=-1;found.size!==previous;){
+   previous=found.size
+   for(const [a,b] of beams){
+    if(found.has(a))found.add(b)
+    if(found.has(b))found.add(a)
+   }
+  }
+  return found
+ }
+ assert.equal(connected(anchored,edges).size,nodes.size)
+ if(expectedBreak){
+  assert.equal(yields.length,0)
+  assert.equal(breaks.length,39)
+  assert(breaks.every(([, ,options])=>options.breakGroup===expectedBreak && options.disableMeshBreaking))
+  assert(edges.every(([, ,options])=>!options.breakGroup || options.beamStrength!=='FLT_MAX'))
+  const survivingEdges=edges.filter(([, ,options])=>options.breakGroup!==expectedBreak)
+  const base=connected(anchored,survivingEdges)
+  const [upperNode]=[...nodes].find(([,row])=>row[4].group==='pole')
+  const free=connected([upperNode],survivingEdges)
+  assert.equal(base.size+free.size,nodes.size)
+  assert(breaks.every(([a,b])=>base.has(a)!==base.has(b)))
+  assert.equal(flex.length,2)
+  assert.deepEqual(flex.map(([,groups])=>groups),[['pole'],['pole_base']])
+  for(const [id,row] of nodes){
+   assert(base.has(id)!==free.has(id),id)
+   if(row[4].group)assert.equal(base.has(id),row[4].group==='pole_base',id)
+  }
+  const join=faces.filter(([, , ,options])=>options?.breakGroup===expectedBreak)
+  assert.equal(join.length,12)
+  const capNodes=new Set(join.flatMap(face=>face.slice(0,3)))
+  const caps=faces.filter(face=>!face[3] && face.every(id=>capNodes.has(id)))
+  assert.equal(caps.filter(face=>face.every(id=>base.has(id))).length,4)
+  assert.equal(caps.filter(face=>face.every(id=>free.has(id))).length,4)
+  for(const [a,b,c,options] of faces){
+   const crossings=new Set([a,b,c].map(id=>base.has(id)))
+   assert.equal(options?.breakGroup,crossings.size===2?expectedBreak:undefined)
+  }
+  const seamVertices=[...capNodes].filter(id=>base.has(id)).map(id=>{
+   const corner=id.split('_').at(-1)
+   const upper=[...capNodes].find(other=>free.has(other) && other.endsWith('_'+corner))
+   assert(upper,id)
+   return nodes.get(id).slice(1,4).map((value,axis)=>(value+nodes.get(upper)[axis+1])/2)
+  })
+  for(const [name] of flex){
+   const positions=mesh.match(new RegExp(`<float_array id="${name}p-arr"[^>]*>([^<]+)<`))
+   assert(positions,name)
+   const points=positions[1].trim().split(/\s+/).map(Number)
+   const vertices=points.filter((_,index)=>index%3===0).map((_,index)=>points.slice(index*3,index*3+3))
+   for(const point of seamVertices){
+    assert(vertices.some(vertex=>vertex.every((value,axis)=>Math.abs(value-point[axis])<0.00005)),name)
+   }
+  }
+ }else{
+  assert.equal(breaks.length,0)
+  assert.equal(flex.length,1)
+  assert(yields.length>0 && yields.some(([a])=>anchored.has(a)))
+  assert(yields.every(([a,b])=>[a,b].every(id=>nodes.get(id)[3]<0.6)))
+  assert(faces.every(face=>!face[3]?.breakGroup))
+ }
+ const contact=new Set()
+ for(const [a,b,c] of faces){
+  const face=[a,b,c]
+  assert.equal(new Set(face).size,3)
+  assert(face.every(id=>nodes.has(id)))
+  for(const id of face)contact.add(id)
+ }
+ for(const [id,row] of nodes){
+  if(id.startsWith('brace'))assert(!row[4].collision && !row[4].group && !contact.has(id),id)
+  else if(!anchored.has(id))assert(row[4].collision && contact.has(id),id)
+ }
+ for(const [name,groups] of flex){
+  assert(mesh.includes('<node id="'+name+'"') && mesh.includes('<geometry id="'+name+'-geo"'),name)
+  for(const group of groups)assert([...nodes.values()].some(row=>row[4].group===group),group)
+ }
+}
+
 for(const id of fs.readdirSync(root)){
  const dir=root+id+'/'
  const data=JSON.parse(fs.readFileSync(dir+id+'.jbeam'))
@@ -8,8 +100,10 @@ for(const id of fs.readdirSync(root)){
  for (const f of fs.readdirSync(dir).filter(x=>x.endsWith('.pc'))){
   const cfg=JSON.parse(fs.readFileSync(dir+f))
   assert.equal(cfg.model,id)
-  const part=data[cfg.parts.ng_road_shape||id]
+  const selected=Object.entries(cfg.parts).find(([slot,part])=>data[part]?.slotType===slot && data[part].nodes)
+  const part=data[selected?.[1]||id]
   assert(part && part.nodes && part.beams)
+  if(id==='neiro_pole')verifyPole(dir,part)
   const names=new Set(part.nodes.slice(1).map(row=>row[0]))
   assert.equal(names.size,part.nodes.length-1)
   for(const node of part.nodes.slice(1)){
@@ -33,7 +127,7 @@ for(const id of fs.readdirSync(root)){
 }
 const ui=fs.readFileSync('mod/ui/ui-vue/mods/neiroLab/LabSettings.vue','utf8')
 const config=fs.readFileSync('mod/lua/common/neiroLab/catalog.lua','utf8')
-for(const k of ['treeStrength','treeMass','railStrength','railMass']){
+for(const k of ['poleStrength','poleMass','treeStrength','treeMass','railStrength','railMass']){
  assert(ui.includes('"'+k+'"') && config.includes(k+'=100'))
 }
 console.log({configs,vars,points,limits})
@@ -76,10 +170,17 @@ for(const [id,p] of Object.entries(parts)){
   const crosses=ids=>['L','R'].every(side=>ids.some(i=>n.get(i).group===g+side))
   const span=p.beams.slice(1).filter(t=>crosses(t.slice(0,2)))
   const faces=p.triangles.slice(1).filter(t=>crosses(t.slice(0,3)))
+  assert(p.beams.slice(1).filter(t=>t[2].breakGroup===key).every(t=>t[2].disableMeshBreaking))
+  for(const side of ['L','R']){
+   const retained=p.triangles.slice(1).filter(t=>t.slice(0,3).every(i=>n.get(i).group===g+side))
+   assert(retained.length>=16 && retained.every(t=>!t[3]?.breakGroup))
+  }
   assert.equal(span.length,12);assert.equal(faces.length,8)
   assert(span.every(t=>t[2].breakGroup===key && t[2].beamStrength!=='FLT_MAX'))
   assert(faces.every(t=>t[3]?.breakGroup===key))
-  assert.equal(p.beams.slice(1).filter(([a,b,o])=>b.startsWith('tie')&&o.breakGroup===key).length,8)
+  const ties=p.beams.slice(1).filter(([a,b,o])=>b.startsWith('tie')&&o.breakGroup===key)
+  assert.equal(ties.filter(t=>t[2].beamStrength!=='FLT_MAX').length,8)
+  assert.equal(ties.length,[...n.values()].filter(o=>o.group===g+'L'||o.group===g+'R').length-8)
   strips++
  }
 }

@@ -1,0 +1,7 @@
+{
+  "format": 2,
+  "model": "neiro_pole",
+  "parts": {
+    "neiro_pole_shape": "neiro_pole_sidewalk"
+  }
+}

@@ -56,8 +56,8 @@ local function treeName(name, path)
 end
 
 
-local defaults = {trees=true, rails=true, posts=false, bushes=false, adaptive=true, 
-  treeStrength=100, treeMass=100, railStrength=100, railMass=100, 
+local defaults = {trees=true, poles=true, poleMass=100, poleStrength=100, rails=true, posts=false, bushes=false, adaptive=true,
+  treeStrength=100, treeMass=100, railStrength=100, railMass=100,
   maxTrees=8, maxSections=16, radius=100, extraTrees="", customSections=""}
 local limits = {maxTrees={4,16,1},maxSections={8,32,1},radius={40,155,5}}
 function M.clean(input)
@@ -86,9 +86,40 @@ end
 function M.init(settings)
   extraTrees,customSections=names(settings.extraTrees),names(settings.customSections)
 end
-local trees={pine="neiro_breakable_pine", fir="neiro_young_fir", tall="neiro_forest_pine",
+local trunks=require("neiroLab/trunkSize")
+local trees={broad="neiro_broad",giant="neiro_giant",pine="neiro_breakable_pine", fir="neiro_young_fir", tall="neiro_forest_pine",
   aspen="neiro_aspen", beech="neiro_beech", bush="neiro_leaf_bush"}
+local italyTrees={scraggly_tree_filler_1="pine",holm_oak_filler_1="beech",holm_oak_filler_2="beech",
+  holm_oak_filler_center="broad",cork_oak_filler_center="broad",cork_oak_filler_small="beech",scots_pine_filler="giant"}
+local aliases={s_lamp_post_single_highway_01="highway",s_lamp_post_street_single_01="street",
+  italy_airport_lightpole_v2="airport",italy_airport_lightpole="airport",italy_light_single="mast",
+  electrical_pole="electrical_pole",electric_pole_01="electrical_pole",electric_pole_02="wood8",
+  electric_pole_wood_old_01="electrical_pole",electric_pole_wood_old_02="wood8",powerpole="electrical_pole",
+  s_powerpole_3wire="wood8",metal_pole="mast",metal_pole_indus_old_01="mast",pole_city1="city",
+  pole_thick="city",eca_lamppost="eca_lamppost",s_camera_pole="airport"}
+local poles={
+  ["levels/east_coast_usa/art/shapes/buildings/eca_lamppost.dae"]="eca_lamppost",
+  ["levels/east_coast_usa/art/shapes/buildings/electrical_pole.dae"]="electrical_pole",
+  ["assets/meshes/props/urban/lighting/s_streetlamp_sidewalk_01.dae"]="sidewalk"
+}
 function M.identify(settings,name,path,scale)
+  local pole=poles[path:lower():gsub("\\","/"):gsub("^/","")]
+  if not pole then
+    local file=baseName(path)
+    if aliases[file] then
+      local p=path:lower():gsub("\\","/"):gsub("^/","")
+      if p:match("^levels/[^/]+/art/shapes/") or p:match("^assets/meshes/props/urban/lighting/")
+        or p:match("^art/shapes/common/power_lines_procedural/") then pole=aliases[file] end
+    end
+    if italyTrees[file] and path:lower():find("italy/art/shapes/trees/trees_italy/",1,true) then
+      if settings.trees and scale>=.45 and scale<=1.55 then return italyTrees[file],"tree" end
+      return
+    end
+  end
+  if pole then
+    if settings.poles and math.abs(scale-1)<=0.01 then return pole,"pole" end
+    return
+  end
   local rail=railName(name) or railName(path)
   if rail then
     if settings.rails and math.abs(scale-1)<=0.065 and (settings.posts or not separatePosts[rail]) then
@@ -116,7 +147,7 @@ local function densityCell(x,y)
   return x..":"..y
 end
 
-local function nearbyPeak(cells,limit)
+local function nearbyPeak(cells,limit,radius)
   local peak=0
   for _,cell in pairs(cells) do
     local neighbors={}
@@ -131,7 +162,7 @@ local function nearbyPeak(cells,limit)
       for _,points in ipairs(neighbors) do
         for _,q in ipairs(points) do
           local dx,dy=p.x-q.x,p.y-q.y
-          if math.abs(p.z-q.z)<=densityHeight and dx*dx+dy*dy<=densityRadius*densityRadius then
+          if math.abs(p.z-q.z)<=densityHeight and dx*dx+dy*dy<=radius*radius then
             count=count+1
             if count>=limit then return count end
           end
@@ -143,17 +174,34 @@ local function nearbyPeak(cells,limit)
   return peak
 end
 
+local function addSpare(pool)
+  local best,bid=nil,-1
+  for _,spec in ipairs(pool.specs) do
+    local weight=math.sqrt(spec.total)/(spec.count+1)
+    if spec.count<spec.total and weight>bid then best,bid=spec,weight end
+  end
+  best.count=best.count+1
+  pool.missing=pool.missing-1
+end
+
 local function extendDensePools(specs,accepted,entries)
   local pools,diagnostics={},{}
   if not entries then return diagnostics end
+  local italyTerminals={italy_common_end=true,italy_end_l=true,italy_end_r=true}
   for _,spec in ipairs(specs) do
-    local cap=spec.family=="w" and beamCapacity or
-      (spec.family=="italy_common" or spec.family=="italy") and 13 or
+    local wideItaly=spec.family=="italy" or spec.family=="italy_common"
+    local terminal=italyTerminals[spec.family]
+    local cap=spec.family=="bridge_heavy" and 13 or spec.family=="bridge" and 15 or
+      spec.family=="w" and beamCapacity or
+      wideItaly and (spec.family=="italy" and 22 or 18) or
+      terminal and 4 or
       separatePosts[spec.key] and postCapacity or spec.key=="bush" and bushCapacity
     if cap then
       local pool=pools[spec.family]
       if not pool then
-        pool={cap=cap,count=0,total=0,cells={},specs={}}
+        pool={cap=cap,count=0,total=0,cells={},specs={},
+          radius=wideItaly and 24 or densityRadius,spare=wideItaly and 5 or resetSpare,
+          separate=wideItaly or terminal or spec.family=="bush" or spec.family=="bridge_heavy"}
         pools[spec.family]=pool
       end
       pool.count=pool.count+spec.count
@@ -166,7 +214,7 @@ local function extendDensePools(specs,accepted,entries)
     local pool=spec and pools[spec.family]
     if pool and pool.count<math.min(pool.total,pool.cap) then
       local p=entry.position
-      local x,y=math.floor(p.x/densityRadius),math.floor(p.y/densityRadius)
+      local x,y=math.floor(p.x/pool.radius),math.floor(p.y/pool.radius)
       local key=densityCell(x,y)
       local cell=pool.cells[key]
       if not cell then
@@ -177,13 +225,17 @@ local function extendDensePools(specs,accepted,entries)
     end
   end
   for family,pool in pairs(pools) do
-    local peak=nearbyPeak(pool.cells,pool.cap-resetSpare)
-    local target=peak>=2 and math.min(pool.total,peak+resetSpare) or pool.count
+    local peak=nearbyPeak(pool.cells,pool.cap-pool.spare,pool.radius)
+    local target=peak>=2 and math.min(pool.total,pool.cap,peak+pool.spare) or pool.count
     pool.missing=math.max(0,target-pool.count)
     diagnostics[family]={nearby=peak,added=0}
-    if family=="bush" then
-      pool.specs[1].count=pool.specs[1].count+pool.missing
-      diagnostics[family].added=pool.missing
+    if pool.separate then
+      -- These families need dedicated spares. A section released after damage
+      -- takes several frames to finish uncoupling and resetting.
+      while pool.missing>0 do
+        addSpare(pool)
+        diagnostics[family].added=diagnostics[family].added+1
+      end
     end
   end
   -- Bound the extra rail models across maps with several dense, incompatible families.
@@ -197,16 +249,46 @@ local function extendDensePools(specs,accepted,entries)
     end
     if not chosen then break end
     local pool=pools[chosen]
-    local best,bid=nil,-1
-    for _,spec in ipairs(pool.specs) do
-      local weight=math.sqrt(spec.total)/(spec.count+1)
-      if spec.count<spec.total and weight>bid then best,bid=spec,weight end
-    end
-    best.count=best.count+1
-    pool.missing=pool.missing-1
+    addSpare(pool)
     diagnostics[chosen].added=diagnostics[chosen].added+1
   end
   return diagnostics
+end
+
+-- Italy builds double lamps from two overlapping single meshes. Activating
+-- both at once puts two separate physics bodies inside each other.
+function M.excludeOverlappingPoles(entries,hist)
+  local cells,skipped={},0
+  local function cell(x,y) return x..":"..y end
+  for _,r in ipairs(entries) do
+    if r.kind=="pole" then
+      local p=r.position
+      local x,y=math.floor(p.x),math.floor(p.y)
+      for i=x-1,x+1 do
+        for j=y-1,y+1 do
+          local bucket=cells[cell(i,j)]
+          if bucket then
+            for _,other in ipairs(bucket) do
+              local q=other.position
+              if (p.x-q.x)^2+(p.y-q.y)^2+(p.z-q.z)^2<0.4^2 then
+                r.overlap,other.overlap=true,true
+              end
+            end
+          end
+        end
+      end
+      local id=cell(x,y)
+      cells[id]=cells[id] or {}
+      table.insert(cells[id],r)
+    end
+  end
+  for _,r in ipairs(entries) do
+    if r.overlap then
+      hist.pole[r.key]=hist.pole[r.key]-1
+      skipped=skipped+1
+    end
+  end
+  return skipped
 end
 
 function M.plan(hist,settings,entries)
@@ -245,6 +327,22 @@ function M.plan(hist,settings,entries)
       end
       best.count=best.count+1
     end
+    -- Low budgets can cover fewer width classes than the map contains.
+    -- Keep all trunks in the shared family and use the nearest available size.
+    if kind=="tree" then
+      for _,spec in ipairs(list) do
+        if spec.family=="trunk" and not accepted[spec.key] then
+          local best,distance=nil,math.huge
+          for _,candidate in ipairs(list) do
+            if candidate.family=="trunk" and candidate.count>0 then
+              local delta=math.abs(trunks.diameter(candidate.key)-trunks.diameter(spec.key))
+              if delta<distance then best,distance=candidate,delta end
+            end
+          end
+          accepted[spec.key]=best
+        end
+      end
+    end
     -- Bushes cannot borrow trunk models. Top up their pool without taking slots from trees.
     if bush then
       if bush.count==0 then
@@ -252,6 +350,16 @@ function M.plan(hist,settings,entries)
         accepted[bush.key]=bush
       end
       bush.count=math.max(bush.count,math.min(4,bush.total))
+    end
+  end
+  -- Each mast requires its own dimensions. Never borrow a trunk or a rail slot.
+  for _,key in ipairs({"eca_lamppost","electrical_pole","sidewalk","street","highway","airport","mast","city","wood8"}) do
+    local total=hist.pole and hist.pole[key] or 0
+    if total>0 and settings.poles then
+      local spec={kind="pole",key=key,family=key,total=total,count=math.min(total,(key=="sidewalk" or key=="eca_lamppost" or key=="electrical_pole") and 4 or 2),
+        model="neiro_pole",config=key}
+      specs[#specs+1]=spec
+      accepted[key]=spec
     end
   end
   return specs,accepted,extendDensePools(specs,accepted,entries)

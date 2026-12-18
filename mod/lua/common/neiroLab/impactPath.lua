@@ -108,13 +108,14 @@ function M.tree(path, point, kind)
   if dz>=-1.05 and dz<=3.8 then return enter*path.travel/car.speed end
 end
 
-function M.rail(path, point, bounds)
+function M.rail(path, point, bounds, extra)
+  extra=extra or 0
   local car, inverse = path.car, bounds.inverse
   local offset = inverse * (car.pos - point)
   local delta = inverse * path.delta
   local heading = inverse * car.facing
   local side = inverse * car.side
-  local padX = abs(heading.x) * car.halfLength + abs(side.x) * car.halfWidth + 0.12
+  local padX = abs(heading.x) * car.halfLength + abs(side.x) * car.halfWidth + 0.12 + extra
   local padY = abs(heading.y) * car.halfLength + abs(side.y) * car.halfWidth + 0.12
   local entry, exit = clipAxis(offset.x, delta.x, bounds.lx - padX, bounds.hx + padX, 0, 1)
   if not entry then return end
@@ -126,7 +127,7 @@ function M.rail(path, point, bounds)
   -- Finally clip against the car's own axes. These reject contacts near the
   -- corners of the broad box when the car and rail point in different directions.
   local centerX, centerY = (bounds.lx + bounds.hx) * 0.5, (bounds.ly + bounds.hy) * 0.5
-  local halfExtentX, halfExtentY = (bounds.hx - bounds.lx) * 0.5, (bounds.hy - bounds.ly) * 0.5
+  local halfExtentX, halfExtentY = (bounds.hx - bounds.lx) * 0.5 + extra, (bounds.hy - bounds.ly) * 0.5
   local offsetX, offsetY = offset.x - centerX, offset.y - centerY
   local frontReach = abs(heading.x) * halfExtentX + abs(heading.y) * halfExtentY + car.halfLength + 0.12
   local sideReach = abs(side.x) * halfExtentX + abs(side.y) * halfExtentY + car.halfWidth + 0.12

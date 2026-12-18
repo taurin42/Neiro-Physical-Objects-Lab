@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0.10 Beta
+
+- Project renamed Physical Objects Lab.
+- Added separate density-based reserves for Italy rail families and terminal sections to reduce emergency collision rebuilds. Shorter activation lookahead and earlier release of unused Italy rail sections.
+- Includes the 0.2.0.7–0.2.0.9 work on road poles, guardrail joints, wider trunks, and additional Italy tree and pole models.
+- Local model and scheduling checks passed. In-game performance and impacts remain to be tested.
+
 ## 0.2.0.6 Beta
 
 - Supported W-beam and Italy rail sections can tear and open a gap after a hard impact into the face of the rail. The mounts stay attached. Terminal sections deform.

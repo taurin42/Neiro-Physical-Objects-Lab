@@ -8,9 +8,12 @@ local stats, props, ids, groups, records, visuals, grid = {}, {}, {}, {}, {}, {}
 local elapsed, frame, average = 0, 0, 0.02
 local candidates, scanBox = {}, Box3F()
 local cellSize = 24
-local gaps,placement={},0
-local function breakable(r)
-  return r.family=="italy_common" or r.family=="italy" or r.family=="w"
+local links=require("neiroLab/railLinks")
+local trunks=require("neiroLab/trunkSize")
+local placement=0
+M.unpinned=links.unpinned
+function M.onCouplerAttached(a,b)
+  if ids[a] and ids[b] then stats.joined=stats.joined+1 end
 end
 local halfTurn = quat(0,0,1,0)
 local identity = quat(0,0,0,1)
@@ -75,19 +78,25 @@ end
 
 
 local function inventory()
-  local hist, entries, types = {tree={},rail={}}, {}, {}
+  local hist, entries, types = {tree={},rail={},pole={}}, {}, {}
   local singles={}
-  local function add(o,forest,asset,key,kind,sx,sy,sz,layout)
+  local function add(o,forest,asset,key,kind,sx,sy,sz,layout,path)
     if not key then return end
+    if kind=="pole" and (math.abs(sy-1)>0.01 or math.abs(sz-1)>0.01) then return end
+    local diameter
+    if kind=="tree" and key~="bush" and not layout then
+      key,diameter=trunks.select(path,math.sqrt(math.abs(sx*sy)),key)
+    end
     local mat=o:getTransform()
     local q=mat:toQuatF()
     local r={position=o:getPosition(), rotation=quat(q.x,q.y,q.z,q.w), key=key, kind=kind,
-      forest=forest, asset=asset, original=o, index=#entries+1,layout=layout,scale=sx}
+      forest=forest, asset=asset, original=o, index=#entries+1,layout=layout,scale=sx,diameter=diameter}
     if not forest then
       r.staticId=o:getID()
       r.collision=o:getField("collisionType",0)
       if not r.collision or r.collision=="" or r.collision=="None" then return end
     end
+    if diameter then stats.measuredTrees=stats.measuredTrees+1 end
     if kind=="rail" then r.bounds=impact.railBounds(o,sx,sy,sz) end
     entries[#entries+1]=r
     hist[kind][key]=(hist[kind][key] or 0)+(layout and #layout-2 or 1)
@@ -112,7 +121,7 @@ local function inventory()
         local key,kind=item[3],"tree"
         if not key then key,kind=catalog.identify(running,item[1],item[2],s) end
         if key and (kind~="tree" or (s>=0.25 and s<=3.5)) then
-          add(o,forest,a,key,kind,s,s,s,item[4])
+          add(o,forest,a,key,kind,s,s,s,item[4],item[2])
           if item[3] and not item[4] then stats.extraSingles=stats.extraSingles+1 end
         end
       end
@@ -125,7 +134,7 @@ local function inventory()
       local s=o:getScale()
       local key,kind=catalog.identify(running,"",path,s.x)
       if key and (kind=="tree" or (math.abs(s.y-1)<=0.065 and math.abs(s.z-1)<=0.065)) then
-        add(o,nil,nil,key,kind,s.x,s.y,s.z)
+        add(o,nil,nil,key,kind,s.x,s.y,s.z,nil,path)
       end
     end
   end
@@ -138,7 +147,7 @@ end
 local function prepareMap(entries,accepted)
   for _,r in ipairs(entries) do
     local spec=accepted[r.key]
-    if spec and (not r.layout or r.source) then
+    if spec and not r.overlap and (not r.layout or r.source) then
       r.family=spec.family
       local o=r.original
       if r.forest then
@@ -199,13 +208,17 @@ local function createProps(specs)
       local data=assert(core_vehicle_manager.getVehicleData(slot.id).vdata)
       local names={}
       for _,node in pairs(data.nodes) do if node.name then names[node.name]=node.cid end end
-      local anchors=spec.kind=="rail" and {"anchor","anchorLeft","anchorBack"} or
+      links.setup(slot,names)
+      local anchors=spec.kind~="tree" and {"anchor","anchorLeft","anchorBack"} or
         (spec.key=="bush" and {"s00","s01","s03"} or {"r0_0","r0_1","r0_3"})
       for j,name in ipairs(anchors) do slot.anchors[j]=assert(names[name],"Missing "..name) end
       local origin,x,y,z=anchorFrame(slot,prop)
       for _,node in pairs(data.nodes) do
         if not node.fixed and node.name and (node.name:match("_0$") or node.name:match("_2$") or spec.key=="bush") then
-          slot.probes[#slot.probes+1]={cid=node.cid,rest=nodeInFrame(prop,node.cid,origin,x,y,z)}
+          -- One probe per heavy bridge ring halves the sampling work.
+          if spec.family~="bridge_heavy" or node.name:match("_0$") then
+            slot.probes[#slot.probes+1]={cid=node.cid,rest=nodeInFrame(prop,node.cid,origin,x,y,z)}
+          end
         end
       end
       assert(#slot.probes>0,"No measurement points for "..spec.key)
@@ -229,7 +242,7 @@ local function restore(r)
   if r.stock then return end
   if r.layout then return clusters.restore(r) end
   if r.forest then
-    if not r.slot and not r.gap then r.forest:removeItem(r.visual) end
+    if not r.slot then r.forest:removeItem(r.visual) end
     r.forest:addItem(r.original)
   else
     local obj=scenetree.findObjectById(r.staticId)
@@ -252,7 +265,7 @@ local function cleanup(rebuild)
     stats.rebuilds=stats.rebuilds+1
   end
   props,ids,groups,records,visuals,grid,candidates={},{},{},{},{},{},{}
-  gaps={}
+  links.clear()
   stats.active=0
 end
 local function fallback(reason)
@@ -265,8 +278,9 @@ local function prepare()
   catalog.init(running)
   local timer=hptimer()
   local entries,hist=inventory()
+  stats.overlappingPoles=catalog.excludeOverlappingPoles(entries,hist)
   stats.inventoryMs=timer:stop()
-  if #entries==0 then mode="empty"; return end
+  if #entries==stats.overlappingPoles then mode="empty"; return end
   timer:reset()
   local specs,accepted,density=catalog.plan(hist,running,entries)
   stats.density=density
@@ -309,7 +323,8 @@ local function activate(r,slot,prop)
   place(prop,r.position,r.rotation)
   show(r,false)
   slot.record,slot.damaged,slot.lastWanted=r,false,elapsed
-  if breakable(r) then
+  if slot.ends then slot.joinNext=true end
+  if slot.ends or (r.kind=="pole" and r.key~="eca_lamppost") then
     placement=placement+1
     slot.token=placement
     prop:queueLuaCommand("if not extensions.neiroTear then extensions.load('neiroTear') end; extensions.neiroTear.arm("..placement..")")
@@ -324,9 +339,11 @@ end
 
 local function release(slot,prop)
   local r=slot.record
-  if not r.gap then show(r,true) end
+  show(r,true)
+  slot.joinNext,slot.retiring,slot.wasClose=nil,nil,nil
+  if slot.torn and r.kind=="rail" then stats.openSections=stats.openSections-1 end
   slot.token,slot.torn=nil,nil
-  r.approachUntil=nil
+  r.sideBefore,r.crossed=nil,nil
   place(prop,slot.park,identity)
   if slot.damaged then
     prop:queueLuaCommand("obj:requestReset(RESET_PHYSICS)")
@@ -342,7 +359,11 @@ function M.reportTear(id,token)
   for _,s in ipairs(props) do
     if s.id==id and s.token==token and s.record and not s.torn then
       s.torn=true
-      stats.tears=stats.tears+1
+      if s.record.kind=="pole" then stats.poleBreaks=stats.poleBreaks+1
+      else
+        stats.tears=stats.tears+1
+        stats.openSections=stats.openSections+1
+      end
       if not s.damaged then
         s.damaged,s.record.hit=true,true
         stats.hits=stats.hits+1
@@ -352,58 +373,21 @@ function M.reportTear(id,token)
   end
 end
 
--- Retire both the torn mesh and its collision nodes. Keep the original hidden
--- until every nearby vehicle has left, even if the prop has already been reused.
-local function openGap(hit)
-  local p=hit.position
-  local normal=hit.rotation*vec3(0,1,0)
-  local cx,cy=math.floor(p.x/cellSize),math.floor(p.y/cellSize)
-  local count=0
-  for x=cx-1,cx+1 do
-    for y=cy-1,cy+1 do
-      local cell=grid[cellKey(x,y)]
-      if cell then
-        for _,r in ipairs(cell) do
-          if r.kind=="rail" and not r.stock and not r.gap and
-             (r.family==hit.family or r.key:match("^post")) then
-            local delta=r.position-p
-            if delta:squaredLength()<4.25^2 and math.abs(delta:dot(normal))<1.05
-              and (r.key:match("^post") or math.abs(normal:dot(r.rotation*vec3(0,1,0)))>.90) then
-              r.gap=true
-              gaps[#gaps+1]=r
-              if r.slot then
-                r.slot.damaged=true
-                release(r.slot,assert(be:getObjectByID(r.slot.id)))
-              else show(r,false) end
-              count=count+1
-            end
-          end
-        end
-      end
-    end
+-- Crossing is telemetry only. A torn strip stays in the simulation, with
+-- both end mounts and all triangles outside the torn seam still present.
+local function crossing(s,player)
+  local r=s.record
+  if not player or not s.ends or r.crossed then return end
+  local delta=player:getPosition()-r.position
+  local side=delta:dot(r.rotation*vec3(0,1,0))
+  if not s.torn then
+    if math.abs(side)>.65 then r.sideBefore=side end
+  elseif r.sideBefore and side*r.sideBefore<0 and math.abs(side)>1.5
+    and math.abs(delta:dot(r.rotation*vec3(1,0,0)))<6 then
+    r.crossed=true
+    stats.breaches=stats.breaches+1
+    log("I",tag,"Crossed torn "..r.key.." at "..tostring(r.position).." with panels retained")
   end
-  stats.breaches=stats.breaches+1
-  log("I",tag,"Breach "..hit.key.." at "..tostring(p).." cleared "..count)
-end
-
-local function maintainGaps()
-  for j=#gaps,1,-1 do
-    local r=gaps[j]
-    local near=false
-    for i=0,be:getObjectCount()-1 do
-      local car=be:getObject(i)
-      if car and not ids[car:getID()] and car:getActive() and car:getPosition():squaredDistance(r.position)<24^2 then
-        near=true
-        break
-      end
-    end
-    if not near then
-      show(r,true)
-      r.gap,r.hit,r.maxProbeShift,r.approachUntil=nil,nil,nil,nil
-      table.remove(gaps,j)
-    end
-  end
-  stats.openSections=#gaps
 end
 
 -- A cluster has one stock collider. Retire its children together to avoid
@@ -423,17 +407,10 @@ local function retire(r)
 end
 
 local function restoreNearby(miss)
-  if miss.gap then return end
-  -- Never materialise a rigid obstacle inside an approaching car. The next
-  -- scan retries allocation, including slots returning from a damage reset.
-  if breakable(miss) and miss.nearFrame==frame and miss.nearest<10 then
+  -- Keep the local stock fallback, but never restore inside the car.
+  if miss.kind=="rail" and miss.nearFrame==frame and miss.nearest<3 then
     stats.protectedRetries=(stats.protectedRetries or 0)+1
     return
-  end
-  if miss.kind=="rail" then
-    for _,g in ipairs(gaps) do
-      if g.position:squaredDistance(miss.position)<10^2 then return end
-    end
   end
   retire(miss)
   if miss.kind=="rail" then return end
@@ -484,31 +461,39 @@ end
 
 
 local function consider(r,d,path,isPlayer,step)
-  if r.stock or r.gap then return end
+  if r.stock then return end
   local delta=r.position-d.pos
   local dist=delta:length()
   if r.nearFrame~=frame then r.nearFrame,r.nearest=frame,dist else r.nearest=math.min(r.nearest,dist) end
   if math.abs(delta.z)>math.max(4,path and math.abs(path.delta.z)+3 or 0) then return end
-  local eta
+  local eta,neighbor
   if path then
-    if r.kind=="tree" then eta=impact.tree(path,r.position,r.key)
-    else eta=impact.rail(path,r.position,r.bounds) end
+    if r.kind~="rail" then eta=impact.tree(path,r.position,r.key)
+    else
+      eta=impact.rail(path,r.position,r.bounds)
+      -- At steep impact angles the vehicle footprint may intersect only
+      -- one piece. Preload adjacent ends without making them urgent.
+      if not eta and isPlayer and dist<12 and groups[r.family][1].ends
+        and math.abs(d.velocity:dot(r.rotation*vec3(0,1,0)))>math.max(3,d.speed*.4) then
+        local reach=(r.family=="w" or r.family=="bridge") and 2 or 3.08
+        local t=impact.rail(path,r.position,r.bounds,reach)
+        neighbor=t and t<=.32
+      end
+      -- Limit concurrent three-strip bridge models, retaining the urgent window.
+      if r.family=="bridge_heavy" and eta and eta>math.max(.29,step*3) then eta=nil end
+      -- A long prediction at highway speed occupies many linked Italy sections
+      -- long before the vehicle reaches them. Keep the urgent window intact.
+      if (r.family=="italy" or r.family=="italy_common") and eta and eta>math.max(.36,step*3) then eta=nil end
+    end
   end
   -- Nearby cover also protects reversals and low speed changes of direction.
-  if not eta and (dist>d.halfLength+(isPlayer and (r.kind=="tree" and (r.parent and 0.7 or 2.0) or 1.65) or 0.75) or math.abs(delta.z)>2.1) then return end
-  local priority=(eta or 0.8)+(isPlayer and 0 or 0.025)+dist*0.0002
+  if not eta and not neighbor and (dist>d.halfLength+(isPlayer and (r.kind~="rail" and (r.parent and 0.7 or 2.0) or 1.65) or 0.75) or math.abs(delta.z)>2.1) then return end
+  local priority=(eta or (neighbor and .72) or 0.8)+(isPlayer and 0 or 0.025)+dist*0.0002
   if r.wantedFrame~=frame then
     candidates[#candidates+1]=r
     r.wantedFrame,r.priority,r.urgent,r.eta=frame,priority,false,nil
   else r.priority=math.min(r.priority,priority) end
   if eta then
-    if breakable(r) and eta<.20 and dist<9 then
-      local normal=r.rotation*vec3(0,1,0)
-      local vn=d.velocity:dot(normal)
-      if math.abs(vn)>=10 and vn*delta:dot(normal)>0 then
-        r.approachUntil=elapsed+.32
-      end
-    end
     r.eta=math.min(r.eta or eta,eta)
     if eta<=math.max(0.10,math.min(0.22,step*2.5)) then r.urgent=true end
   end
@@ -549,14 +534,17 @@ end
 local function allocate(r)
   local choice,best
   for _,s in ipairs(groups[r.family]) do
-    if not s.resetUntil and (not s.spec.reserve or r.urgent) then
+    if not s.retiring and not s.resetUntil and (not s.spec.reserve or r.urgent) then
       local old=s.record
       local cost=s.spec.reserve and 4 or (s.spec.key==r.key and 0 or 1)
+      if r.family=="trunk" and s.spec.key~=r.key and not s.spec.reserve then
+        cost=1+math.abs(trunks.diameter(s.spec.key)-trunks.diameter(r.key))*10
+      end
       if old then
         local wanted=old.wantedFrame==frame
         local score=wanted and old.priority or 10
         local near=old.nearFrame==frame and old.nearest<(r.urgent and 2 or 3)
-        if s.damaged or near or (wanted and old.urgent) or score<=r.priority+0.06 then
+        if (s.pins and next(s.pins)) or s.damaged or near or (wanted and old.urgent) or score<=r.priority+0.06 then
           cost=nil
         else cost=cost+15-score end
       end
@@ -581,7 +569,6 @@ local function byImpact(a,b)
 end
 local function update(dt)
   elapsed,frame=elapsed+dt,frame+1
-  maintainGaps()
   table.clear(candidates)
   local player=be:getPlayerVehicle(0)
   local playerId=player and player:getID()
@@ -598,21 +585,24 @@ local function update(dt)
     end
   end
   for _,s in ipairs(props) do
-    local r=s.record
-    if s.torn and r and r.approachUntil and r.approachUntil>=elapsed
-      and r.nearFrame==frame and r.nearest<6 then openGap(r) end
-  end
-  for _,s in ipairs(props) do
     local prop=be:getObjectByID(s.id)
     if not prop then return fallback("missing prop") end
     local r=s.record
     if r then
       local dist=r.nearFrame==frame and r.nearest or math.huge
       if not s.damaged and (dist<10 or s.wasClose) then trackDamage(s,prop) end
+      if s.ends and dist<10 then crossing(s,player) end
       s.wasClose=dist<10
       if r.wantedFrame==frame then s.lastWanted=elapsed end
-      if (s.damaged and dist> (r.kind=="tree" and 22 or 12)) or
-        (not s.damaged and dist>7 and elapsed-s.lastWanted>0.35) then release(s,prop) end
+      local releaseDelay=(r.family=="italy" or r.family=="italy_common") and .18 or .35
+      if s.retiring or (s.damaged and dist>(r.kind~="rail" and 22 or 12)) or
+        (not s.damaged and dist>7 and elapsed-s.lastWanted>releaseDelay) then
+        if links.retire(s,elapsed) then
+          s.retiring=nil
+          if r.wantedFrame~=frame then release(s,prop)
+          elseif s.ends then s.joinNext=true end
+        end
+      elseif s.joinNext then links.connect(s,groups[r.family],running.railStrength,stats) end
     elseif s.resetUntil and elapsed>=s.resetUntil then
       prop:setActive(0)
       s.resetUntil=nil
@@ -627,7 +617,7 @@ local function update(dt)
   end
   local activated=0
   for _,r in ipairs(candidates) do
-    if not r.slot and not r.stock and not r.gap then
+    if not r.slot and not r.stock then
       if not r.urgent and activated>=budget then
         stats.budgetDeferred=(stats.budgetDeferred or 0)+1
         stats.deferred=stats.deferred+1
@@ -663,11 +653,11 @@ function M.onClientStartMission(level)
   if mode~="idle" then return end
   running=M.getSettings()
   elapsed,frame,average=0,0,0.02
-  stats={tree=0,clusters=0,clusterTrunks=0,extraSingles=0,rail=0,keptStatic=0,active=0,peak=0,poolSize=0,pool={},rebuilds=0,
+  stats={tree=0,measuredTrees=0,joinRequests=0,joined=0,poleBreaks=0,pole=0,clusters=0,clusterTrunks=0,extraSingles=0,rail=0,keptStatic=0,active=0,peak=0,poolSize=0,pool={},rebuilds=0,
     activations=0,releases=0,hits=0,maxSwitchMs=0,maxLuaMs=0,slowFrames=0,frames=0,
     localStock=0,committedStock=0,maxRecoveryMs=0,tears=0,breaches=0,openSections=0,
     borrowed=0,urgentMisses=0,deferred=0,level=tostring(level)}
-  if not running.trees and not running.rails then mode="off"; return end
+  if not running.poles and not running.trees and not running.rails then mode="off"; return end
   for _,other in ipairs({"neiroPines","ngRoadGuardrails","neiroPreparedSection","neiroWestCoastCoverage"}) do
     if extensions.isExtensionLoaded(other) then mode="conflict"; stats.reason=other; return end
   end
@@ -686,7 +676,14 @@ function M.onUpdate(real,dt)
   if real>0.05 then stats.slowFrames=stats.slowFrames+1 end
   local ok,err=xpcall(update,debug.traceback,dt)
   if not ok then fallback(err) end
-  stats.maxLuaMs=math.max(stats.maxLuaMs,timer:stop())
+  local ms=timer:stop()
+  stats.maxLuaMs=math.max(stats.maxLuaMs,ms)
+  if (real>.09 or ms>25) and stats.active>0 and elapsed>=(stats.nextTrace or 0) then
+    stats.nextTrace=elapsed+1
+    local player=be:getPlayerVehicle(0)
+    log("I",tag,string.format("Slow frame %.1f ms, Lua %.2f ms, active %d, rebuilds %d, joins %d/%d near %s",
+      real*1000,ms,stats.active,stats.rebuilds,stats.joined,stats.joinRequests,tostring(player and player:getPosition())))
+  end
 end
 function M.getStatus()
   return {mode=mode,stats=deepcopy(stats),running=running and shallowcopy(running)}
@@ -707,7 +704,7 @@ function M.inspect(x,y,z,kind)
   end
   if best then
     return {clusterSize=best.parent and #best.parent.children or 1,position=best.position:toTable(),rotation=best.rotation:toTable(),key=best.key,
-      gap=best.gap or false,stock=best.stock or false,activations=best.activations or 0,active=best.slot~=nil,damaged=best.hit or false,maxProbeShift=best.maxProbeShift or 0}
+      gap=false,torn=best.slot and best.slot.torn or false,diameter=best.diameter,stock=best.stock or false,activations=best.activations or 0,active=best.slot~=nil,damaged=best.hit or false,maxProbeShift=best.maxProbeShift or 0}
   end
 end
 function M.onClientEndMission() cleanup(false); running=nil end

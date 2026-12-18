@@ -1,29 +1,31 @@
-# Neiro Physical Objects Lab
+# Physical Objects Lab
 
 [Русский](README.ru.md) · [GitHub Releases](../../releases)
 
-An experimental BeamNG.drive mod by **Neiro**. Supported trees can break on impact. Supported guardrails bend during glancing impacts. A hard hit into the face of supported W-beam and Italy rail sections can tear the rail and open a gap. The supports stay attached. One mod ZIP contains both features.
+An experimental BeamNG.drive mod by **Neiro**. Supported trees break on impact, guardrails deform and can tear, and road lamps and utility poles can bend or break.
 
 ## Install
 
-1. Download `neiro_lab_0.2.0.6.zip` from [Releases](../../releases).
-2. Disable older Neiro Lab releases, separate tree and guardrail mods, and the West Coast prototypes in Mod Manager.
+1. Download `physical_objects_lab_0.2.0.10.zip` from [Releases](../../releases).
+2. Disable previous Neiro Lab releases and the individual tree and guardrail mods in Mod Manager.
 3. Open the user folder from the BeamNG.drive launcher. Place the ZIP in its `mods` folder and leave it packed.
 4. Enable the mod and load a map in Freeroam.
-5. To adjust it, open **Options → Gameplay → Физические объекты** (Physical Objects). Save your settings and reload the map. The settings panel uses Russian labels.
+5. Open **Options → Gameplay → Физические объекты** (Physical Objects) to adjust the settings. Save them and reload the map. The settings panel uses Russian labels.
 
-## What the mod does
+## Features
 
-- Scans the map for supported trees and guardrails. Recognized East Coast tree clusters can activate individual trunks.
-- Prepares reusable physics objects at map load, with extra guardrail models in dense areas, and activates them near likely impacts.
-- Provides separate strength and weight sliders for trees and guardrails. Strength ranges from 25% to 200% and weight from 75% to 200%. All four sliders default to 100%.
-- Shows the active physics objects, long frames, and collision rebuilds in its diagnostics panel.
+- Scans the map for supported trees, guardrails and poles. Known tree meshes use one of seven trunk sizes based on the original collision diameter.
+- Prepares reusable physics objects and activates them near likely impacts. Compatible neighboring guardrail sections are connected by breakable joints.
+- Allows separate strength and weight settings for trees, guardrails and poles. Strength ranges from 25% to 200% and weight from 75% to 200%.
+- Shows active physics objects, slow frames and collision rebuilds in its diagnostic panel.
 
 ## Beta limitations
 
-Designed for Freeroam. Coverage depends on the map assets. Unsupported tree groups, distant scenery, and some custom objects keep their original behavior. Separate guardrail panels do not connect to one another. Dense traffic, teleporting, and low frame rates can lead to missed activations. Avoid saving a map in World Editor while the mod is enabled.
+Designed for Freeroam. Coverage depends on map assets. Unsupported or overlapping objects retain stock behavior. Dense traffic, teleporting and low frame rates can lead to missed activations. An exhausted pool can trigger a local stock collision rebuild, causing a pause. Avoid saving a map in World Editor while the mod is enabled.
 
-For bug reports, include the BeamNG.drive version, map, exact location, and the diagnostics panel if available.
+Version 0.2.0.10 reduces a known cause of stutter on Italy with larger density-based pools and earlier section reuse. Local checks passed, and in-game impact behavior and frame pacing still need validation.
+
+For bug reports, include the BeamNG.drive version, map, exact location, and the diagnostic panel if available.
 
 ## Build from source
 
@@ -31,9 +33,10 @@ From the repository root, run PowerShell 7 or later.
 
 ```powershell
 pwsh -NoProfile -File ./build.ps1
+node verify.cjs
 ```
 
-The installable archive is written to `dist/neiro_lab_0.2.0.6.zip`. Run `node verify.cjs` from the repository root to check physics configurations and slider wiring.
+The installable archive is written to `dist/physical_objects_lab_0.2.0.10.zip`.
 
 ## Credits and license
 
